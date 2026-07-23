@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Inter',sans-serif; background:#F5F7FA; }
+    a { text-decoration:none; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; width:100%; display:flex; justify-content:center; padding:24px 16px 0;" data-screen-label="Market Data">
+  <div style="width:100%; max-width:440px; display:flex; flex-direction:column; min-height:calc(100vh - 24px);">
+
+    <div style="font-size:20px; font-weight:800; color:#0A2540; margin-bottom:16px;">Markets</div>
+
+    <div style="background:#fff; border-radius:14px; padding:12px 16px; margin-bottom:16px; display:flex; align-items:center; gap:10px; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+      <span style="color:#9CA3AF;">🔍</span>
+      <span style="font-size:14px; color:#9CA3AF;">Search stocks, ETFs...</span>
+    </div>
+
+    <!-- Market mood banner -->
+    <div style="background:#0A2540; border-radius:20px; padding:18px; margin-bottom:16px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <div style="font-size:13px; color:#94A3B8;">Market Mood</div>
+        <div style="{{ moodTextStyle }}"><span>{{ moodEmoji }}</span>{{ moodLabel }}</div>
+      </div>
+      <div style="display:flex; justify-content:space-between;">
+        <div><div style="font-size:11px; color:#94A3B8;">S&P 500</div><div style="font-size:14px; font-weight:700; color:#fff;">5,842.10</div><div style="{{ indexChangeStyle }}">{{ indexChangeLabel }}</div></div>
+        <div><div style="font-size:11px; color:#94A3B8;">Nasdaq</div><div style="font-size:14px; font-weight:700; color:#fff;">18,540.3</div><div style="{{ indexChangeStyle }}">{{ indexChangeLabel2 }}</div></div>
+        <div><div style="font-size:11px; color:#94A3B8;">Dow</div><div style="font-size:14px; font-weight:700; color:#fff;">41,220.5</div><div style="font-size:11px; color:#EF4444; font-weight:700;">-0.11%</div></div>
+      </div>
+    </div>
+
+    <div style="font-size:13px; font-weight:700; color:#0A2540; margin-bottom:12px;">Your Watchlist</div>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:22px;">
+      <div style="background:#fff; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+        <div style="width:38px; height:38px; border-radius:11px; background:#EFF6FF; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#3B82F6; flex:none;">A</div>
+        <div style="flex:1;"><div style="font-size:14px; font-weight:700; color:#0A2540;">AAPL</div><div style="font-size:11px; color:#6B7280;">Apple Inc.</div></div>
+        <svg width="56" height="26" viewBox="0 0 56 26"><polyline points="0,18 10,16 20,17 30,10 40,12 50,4" fill="none" stroke="{{ accentColor }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+        <div style="text-align:right; min-width:64px;"><div style="font-size:14px; font-weight:700; color:#0A2540;">$212.40</div><div style="font-size:11px; color:#22C55E; font-weight:700;">+2.1%</div></div>
+      </div>
+      <div style="background:#fff; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+        <div style="width:38px; height:38px; border-radius:11px; background:#F0FDF4; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#22C55E; flex:none;">V</div>
+        <div style="flex:1;"><div style="font-size:14px; font-weight:700; color:#0A2540;">VOO</div><div style="font-size:11px; color:#6B7280;">Vanguard S&P 500 ETF</div></div>
+        <svg width="56" height="26" viewBox="0 0 56 26"><polyline points="0,20 10,17 20,18 30,14 40,10 50,8" fill="none" stroke="{{ accentColor }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+        <div style="text-align:right; min-width:64px;"><div style="font-size:14px; font-weight:700; color:#0A2540;">$412.85</div><div style="font-size:11px; color:#22C55E; font-weight:700;">+0.8%</div></div>
+      </div>
+      <div style="background:#fff; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+        <div style="width:38px; height:38px; border-radius:11px; background:#FEF2F2; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#EF4444; flex:none;">T</div>
+        <div style="flex:1;"><div style="font-size:14px; font-weight:700; color:#0A2540;">TSLA</div><div style="font-size:11px; color:#6B7280;">Tesla Inc.</div></div>
+        <svg width="56" height="26" viewBox="0 0 56 26"><polyline points="0,8 10,10 20,9 30,16 40,18 50,20" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+        <div style="text-align:right; min-width:64px;"><div style="font-size:14px; font-weight:700; color:#0A2540;">$248.60</div><div style="font-size:11px; color:#EF4444; font-weight:700;">-1.4%</div></div>
+      </div>
+    </div>
+
+    <sc-if value="{{ showMovers }}" hint-placeholder-val="{{ true }}">
+      <div style="font-size:13px; font-weight:700; color:#0A2540; margin-bottom:12px;">Today's Movers</div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:24px;">
+        <div style="background:#fff; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+          <div style="width:38px; height:38px; border-radius:11px; background:#F3E8FF; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#8B5CF6; flex:none;">N</div>
+          <div style="flex:1;"><div style="font-size:14px; font-weight:700; color:#0A2540;">NVDA</div><div style="font-size:11px; color:#6B7280;">NVIDIA Corp.</div></div>
+          <div style="text-align:right; min-width:64px;"><div style="font-size:14px; font-weight:700; color:#0A2540;">$134.90</div><div style="font-size:11px; color:#22C55E; font-weight:700;">+4.6%</div></div>
+        </div>
+        <div style="background:#fff; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+          <div style="width:38px; height:38px; border-radius:11px; background:#FEF3C7; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#92400E; flex:none;">N</div>
+          <div style="flex:1;"><div style="font-size:14px; font-weight:700; color:#0A2540;">NKE</div><div style="font-size:11px; color:#6B7280;">Nike Inc.</div></div>
+          <div style="text-align:right; min-width:64px;"><div style="font-size:14px; font-weight:700; color:#0A2540;">$78.20</div><div style="font-size:11px; color:#22C55E; font-weight:700;">+3.2%</div></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showDisclaimer }}" hint-placeholder-val="{{ true }}">
+      <div style="background:#F0FDF4; border-radius:16px; padding:14px 16px; margin-bottom:24px; font-size:12px; color:#166534; line-height:1.5;">
+        💡 Prices shown reflect live market data. All trades on InvestiGo use virtual money — nothing here is real investment advice or a real transaction.
+      </div>
+    </sc-if>
+
+    <div style="flex:1;"></div>
+
+    <!-- Bottom nav -->
+    <div style="position:sticky; bottom:0; background:#fff; border-top:1px solid #E5E7EB; border-radius:20px 20px 0 0; padding:12px 8px 16px; display:flex; justify-content:space-around; margin:0 -16px;">
+      <a href="InvestiGo Dashboard.dc.html" style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#9CA3AF;">
+        <span style="font-size:20px;">🏠</span><span style="font-size:10px; font-weight:700;">Home</span>
+      </a>
+      <a href="InvestiGo Lesson Path.dc.html" style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#9CA3AF;">
+        <span style="font-size:20px;">📚</span><span style="font-size:10px; font-weight:700;">Learn</span>
+      </a>
+      <a href="InvestiGo Virtual Portfolio.dc.html" style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#9CA3AF;">
+        <span style="font-size:20px;">💼</span><span style="font-size:10px; font-weight:700;">Portfolio</span>
+      </a>
+      <a href="InvestiGo Daily Games.dc.html" style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#9CA3AF;">
+        <span style="font-size:20px;">🎮</span><span style="font-size:10px; font-weight:700;">Games</span>
+      </a>
+      <a href="InvestiGo Profile.dc.html" style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#9CA3AF;">
+        <span style="font-size:20px;">👤</span><span style="font-size:10px; font-weight:700;">Profile</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;moodTone&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;bullish&quot;, &quot;options&quot;: [&quot;bullish&quot;, &quot;neutral&quot;, &quot;bearish&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Behavior&quot; },
+  &quot;showMovers&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Behavior&quot; },
+  &quot;showDisclaimer&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Behavior&quot; },
+  &quot;accentColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#22C55E&quot;, &quot;options&quot;: [&quot;#22C55E&quot;, &quot;#3B82F6&quot;, &quot;#8B5CF6&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Appearance&quot; }
+}">class Component extends DCLogic {
+  renderVals() {
+    const tone = this.props.moodTone || 'bullish';
+    const accentColor = this.props.accentColor || '#22C55E';
+    const moodByTone = {
+      bullish: { emoji: '📈', label: 'Bullish today', color: '#22C55E', idxChange: '+0.62%', idxChange2: '+0.94%' },
+      neutral: { emoji: '➖', label: 'Flat today', color: '#94A3B8', idxChange: '+0.05%', idxChange2: '-0.02%' },
+      bearish: { emoji: '📉', label: 'Bearish today', color: '#EF4444', idxChange: '-0.58%', idxChange2: '-0.71%' }
+    };
+    const mood = moodByTone[tone] || moodByTone.bullish;
+
+    return {
+      moodEmoji: mood.emoji,
+      moodLabel: mood.label,
+      moodTextStyle: `font-size:13px; font-weight:800; color:${mood.color}; display:flex; align-items:center; gap:6px;`,
+      indexChangeStyle: `font-size:11px; font-weight:700; color:${mood.color};`,
+      indexChangeLabel: mood.idxChange,
+      indexChangeLabel2: mood.idxChange2,
+      accentColor,
+      showMovers: this.props.showMovers ?? true,
+      showDisclaimer: this.props.showDisclaimer ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

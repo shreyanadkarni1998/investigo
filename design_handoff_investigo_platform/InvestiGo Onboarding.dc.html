@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Inter',sans-serif; background:#F5F7FA; }
+    a { text-decoration:none; }
+    @keyframes popIn3 { 0% { transform:scale(.6); opacity:0; } 60% { transform:scale(1.08); opacity:1; } 100% { transform:scale(1); } }
+    @keyframes fall2 { 0% { transform: translateY(-20px) rotate(0deg); opacity:1; } 100% { transform: translateY(520px) rotate(360deg); opacity:0; } }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; width:100%; display:flex; align-items:flex-start; justify-content:center; padding:40px 20px; box-sizing:border-box;" data-screen-label="Onboarding">
+  <div style="width:100%; max-width:440px; background:#fff; border-radius:28px; box-shadow:0 20px 60px rgba(10,37,64,0.10); overflow:hidden; display:flex; flex-direction:column; min-height:680px;">
+
+    <div style="display:flex; align-items:center; gap:14px; padding:22px 28px 16px;">
+      <sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ goBack }}" style="width:36px; height:36px; border-radius:12px; border:none; background:#F5F7FA; color:#6B7280; font-size:16px; font-weight:700; cursor:pointer; flex:none;">←</button>
+      </sc-if>
+      <div style="flex:1; height:8px; background:#E5E7EB; border-radius:999px; overflow:hidden;">
+        <div style="{{ progressStyle }}"></div>
+      </div>
+    </div>
+
+    <!-- Screen 1: Welcome -->
+    <sc-if value="{{ isStep0 }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; padding:20px 32px 28px;">
+        <div style="width:120px; height:120px; border-radius:32px; background:repeating-linear-gradient(135deg,#EFF6FF,#EFF6FF 10px,#F5F7FA 10px,#F5F7FA 20px); border:1px solid #E5E7EB; display:flex; align-items:center; justify-content:center; margin:16px 0 28px;">
+          <span style="font-family:ui-monospace,monospace; font-size:11px; color:#6B7280;">illustration: friendly investing hero</span>
+        </div>
+        <h1 style="font-size:28px; font-weight:800; color:#0A2540; margin:0 0 12px;">Welcome to InvestiGo</h1>
+        <p style="font-size:16px; line-height:1.6; color:#6B7280; margin:0;">Learn investing without risk. Practice with $1,000 virtual money while an AI tutor guides you every step of the way.</p>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goNext }}" style="width:100%; padding:18px; border:none; border-radius:16px; background:#0A2540; color:#fff; font-size:17px; font-weight:700; cursor:pointer; margin-top:24px;">Let's Get Started</button>
+      </div>
+    </sc-if>
+
+    <!-- Screen 2: Investment Experience -->
+    <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; padding:20px 32px 28px;">
+        <h1 style="font-size:24px; font-weight:800; color:#0A2540; margin:0 0 8px;">What's your investing experience?</h1>
+        <p style="font-size:14px; color:#6B7280; margin:0 0 24px;">This helps us tailor your first lessons.</p>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <sc-for list="{{ experienceOptions }}" as="opt" hint-placeholder-count="3">
+            <button onClick="{{ opt.onSelect }}" style="{{ opt.style }}">
+              <span style="font-size:22px;">{{ opt.emoji }}</span>
+              <span style="flex:1; text-align:left;">{{ opt.label }}</span>
+              <sc-if value="{{ opt.selected }}" hint-placeholder-val="{{ false }}"><span>✓</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goNext }}" disabled="{{ step1Disabled }}" style="{{ step1ButtonStyle }}">Continue</button>
+      </div>
+    </sc-if>
+
+    <!-- Screen 3: Goals -->
+    <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; padding:20px 32px 28px;">
+        <h1 style="font-size:24px; font-weight:800; color:#0A2540; margin:0 0 8px;">What are your goals?</h1>
+        <p style="font-size:14px; color:#6B7280; margin:0 0 24px;">Pick as many as apply.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <sc-for list="{{ goalOptions }}" as="opt" hint-placeholder-count="7">
+            <button onClick="{{ opt.onSelect }}" style="{{ opt.style }}">{{ opt.emoji }} {{ opt.label }}</button>
+          </sc-for>
+        </div>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goNext }}" disabled="{{ step2Disabled }}" style="{{ step2ButtonStyle }}">Continue</button>
+      </div>
+    </sc-if>
+
+    <!-- Screen 4: Risk Preference -->
+    <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; padding:20px 32px 28px;">
+        <h1 style="font-size:24px; font-weight:800; color:#0A2540; margin:0 0 8px;">How do you feel about risk?</h1>
+        <p style="font-size:14px; color:#6B7280; margin:0 0 24px;">There's no wrong answer — we'll adjust as you learn.</p>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <sc-for list="{{ riskOptions }}" as="opt" hint-placeholder-count="3">
+            <button onClick="{{ opt.onSelect }}" style="{{ opt.style }}">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span style="font-size:22px;">{{ opt.emoji }}</span>
+                <div style="text-align:left;">
+                  <div style="font-weight:700;">{{ opt.label }}</div>
+                  <div style="font-size:12px; font-weight:400; opacity:.75;">{{ opt.desc }}</div>
+                </div>
+              </div>
+              <sc-if value="{{ opt.selected }}" hint-placeholder-val="{{ false }}"><span>✓</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goNext }}" disabled="{{ step3Disabled }}" style="{{ step3ButtonStyle }}">Continue</button>
+      </div>
+    </sc-if>
+
+    <!-- Screen 5: Congratulations -->
+    <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:36px 32px 28px; overflow:hidden;">
+        <sc-for list="{{ confetti }}" as="c" hint-placeholder-count="24">
+          <div style="{{ c.style }}"></div>
+        </sc-for>
+        <div style="width:100px; height:100px; border-radius:28px; background:linear-gradient(135deg,#22C55E,#3B82F6); display:flex; align-items:center; justify-content:center; font-size:44px; margin-bottom:22px; box-shadow:0 12px 28px rgba(34,197,94,0.3); animation:popIn3 .5s ease;">🎉</div>
+        <h1 style="font-size:26px; font-weight:800; color:#0A2540; margin:0 0 10px;">You're all set!</h1>
+        <p style="font-size:15px; color:#6B7280; margin:0 0 28px; max-width:340px;">Your personalized learning path is ready. Here's your starting balance:</p>
+        <div style="background:#F0FDF4; border-radius:20px; padding:24px; width:100%; margin-bottom:10px;">
+          <div style="font-size:13px; color:#166534; margin-bottom:6px;">Virtual Cash Balance</div>
+          <div style="font-size:36px; font-weight:800; color:#166534;">$1,000.00</div>
+        </div>
+        <div style="flex:1;"></div>
+        <a href="InvestiGo Dashboard.dc.html" style="width:100%; box-sizing:border-box; padding:18px; border:none; border-radius:16px; background:#0A2540; color:#fff; font-size:17px; font-weight:700; margin-top:24px;">Start Learning</a>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const EXPERIENCE = [
+  { id: 'none', emoji: '🌱', label: 'Never invested' },
+  { id: 'some', emoji: '📘', label: 'Some knowledge' },
+  { id: 'exp', emoji: '📈', label: 'Experienced' }
+];
+const GOALS = [
+  { id: 'retire', emoji: '🏖️', label: 'Retirement' },
+  { id: 'save', emoji: '💰', label: 'Savings' },
+  { id: 'passive', emoji: '🏦', label: 'Passive Income' },
+  { id: 'trade', emoji: '⚡', label: 'Trading' },
+  { id: 'etf', emoji: '📊', label: 'ETFs' },
+  { id: 'crypto', emoji: '₿', label: 'Crypto' },
+  { id: 'freedom', emoji: '🕊️', label: 'Financial Freedom' }
+];
+const RISK = [
+  { id: 'conservative', emoji: '🛡️', label: 'Conservative', desc: 'Steady, lower-risk growth' },
+  { id: 'balanced', emoji: '⚖️', label: 'Balanced', desc: 'Mix of growth and stability' },
+  { id: 'aggressive', emoji: '🚀', label: 'Aggressive', desc: 'Higher risk, higher potential' }
+];
+
+class Component extends DCLogic {
+  state = {
+    step: 0,
+    experience: null,
+    goals: [],
+    risk: null,
+    confetti: null
+  };
+
+  goNext = () => {
+    const next = Math.min(this.state.step + 1, 4);
+    if (next === 4 && !this.state.confetti) {
+      const pieces = Array.from({ length: 26 }).map((_, i) => {
+        const colors = ['#22C55E', '#3B82F6', '#F4B400', '#8B5CF6', '#EF4444'];
+        const left = Math.round(Math.random() * 100);
+        const delay = (Math.random() * 0.6).toFixed(2);
+        const dur = (1.4 + Math.random() * 0.8).toFixed(2);
+        const size = 6 + Math.round(Math.random() * 6);
+        const color = colors[i % colors.length];
+        return { style: `position:absolute; top:-10px; left:${left}%; width:${size}px; height:${size}px; background:${color}; border-radius:2px; animation:fall2 ${dur}s ease-in ${delay}s forwards;` };
+      });
+      this.setState({ step: next, confetti: pieces });
+    } else {
+      this.setState({ step: next });
+    }
+  };
+
+  goBack = () => this.setState(s => ({ step: Math.max(s.step - 1, 0) }));
+
+  selectExperience = (id) => this.setState({ experience: id });
+  toggleGoal = (id) => this.setState(s => ({
+    goals: s.goals.includes(id) ? s.goals.filter(g => g !== id) : [...s.goals, id]
+  }));
+  selectRisk = (id) => this.setState({ risk: id });
+
+  pillStyle(selected) {
+    return `padding:11px 16px; border-radius:999px; border:2px solid ${selected ? '#0A2540' : '#E5E7EB'}; background:${selected ? '#0A2540' : '#fff'}; color:${selected ? '#fff' : '#1F2937'}; font-size:14px; font-weight:600; cursor:pointer;`;
+  }
+  cardStyle(selected) {
+    return `width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; border-radius:16px; border:2px solid ${selected ? '#0A2540' : '#E5E7EB'}; background:${selected ? '#0A2540' : '#fff'}; color:${selected ? '#fff' : '#1F2937'}; font-size:15px; font-weight:600; cursor:pointer; text-align:left;`;
+  }
+
+  renderVals() {
+    const step = this.state.step;
+    const progressPct = Math.round(((step + 1) / 5) * 100);
+
+    return {
+      isStep0: step === 0, isStep1: step === 1, isStep2: step === 2, isStep3: step === 3, isStep4: step === 4,
+      showBack: step > 0 && step < 4,
+      goBack: this.goBack,
+      goNext: this.goNext,
+      progressStyle: `height:100%; width:${progressPct}%; background:linear-gradient(90deg,#22C55E,#3B82F6); border-radius:999px; transition:width .4s ease;`,
+
+      experienceOptions: EXPERIENCE.map(o => ({
+        emoji: o.emoji, label: o.label, selected: this.state.experience === o.id,
+        onSelect: () => this.selectExperience(o.id),
+        style: this.cardStyle(this.state.experience === o.id)
+      })),
+      step1Disabled: !this.state.experience,
+      step1ButtonStyle: `width:100%; padding:18px; border:none; border-radius:16px; background:${this.state.experience ? '#0A2540' : '#E5E7EB'}; color:${this.state.experience ? '#fff' : '#9CA3AF'}; font-size:17px; font-weight:700; cursor:${this.state.experience ? 'pointer' : 'not-allowed'}; margin-top:24px;`,
+
+      goalOptions: GOALS.map(o => ({
+        emoji: o.emoji, label: o.label,
+        onSelect: () => this.toggleGoal(o.id),
+        style: this.pillStyle(this.state.goals.includes(o.id))
+      })),
+      step2Disabled: this.state.goals.length === 0,
+      step2ButtonStyle: `width:100%; padding:18px; border:none; border-radius:16px; background:${this.state.goals.length ? '#0A2540' : '#E5E7EB'}; color:${this.state.goals.length ? '#fff' : '#9CA3AF'}; font-size:17px; font-weight:700; cursor:${this.state.goals.length ? 'pointer' : 'not-allowed'}; margin-top:24px;`,
+
+      riskOptions: RISK.map(o => ({
+        emoji: o.emoji, label: o.label, desc: o.desc, selected: this.state.risk === o.id,
+        onSelect: () => this.selectRisk(o.id),
+        style: this.cardStyle(this.state.risk === o.id)
+      })),
+      step3Disabled: !this.state.risk,
+      step3ButtonStyle: `width:100%; padding:18px; border:none; border-radius:16px; background:${this.state.risk ? '#0A2540' : '#E5E7EB'}; color:${this.state.risk ? '#fff' : '#9CA3AF'}; font-size:17px; font-weight:700; cursor:${this.state.risk ? 'pointer' : 'not-allowed'}; margin-top:24px;`,
+
+      confetti: this.state.confetti || []
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#0A2540">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#0A2540"/>
+    <circle cx="50" cy="45" r="18" fill="none" stroke="#22C55E" stroke-width="4"/>
+    <path d="M35 50 L45 40 L55 48 L68 32" fill="none" stroke="#22C55E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="50" y="80" font-family="sans-serif" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">InvestiGo</text>
+  </svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Inter',sans-serif; background:#FAFAFA; }
+    a { color:#3B82F6; }
+    a:hover { color:#0A2540; }
+    @keyframes floatSlow { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-14px); } }
+    @keyframes drawLine2 { from { stroke-dashoffset:600; } to { stroke-dashoffset:0; } }
+  </style>
+</helmet>
+
+<div style="width:100%; overflow-x:hidden;" data-screen-label="Landing Page">
+
+  <!-- NAV -->
+  <div style="position:sticky; top:0; z-index:50; background:rgba(250,250,250,0.85); backdrop-filter:blur(10px); border-bottom:1px solid #E5E7EB;">
+    <div style="max-width:1200px; margin:0 auto; padding:18px 32px; display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width: 34px; height: 34px; border-radius: 10px; background: url(&quot;./97d7b1d2-99dd-445c-b8c2-7881c5c5a8eb-mri4gn0w.png&quot;) center / contain no-repeat; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px">I</div>
+        <span style="font-size:19px; font-weight:800; color:#0A2540; letter-spacing:-0.01em;">InvestiGo</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:36px;">
+        <a href="#features" style="text-decoration:none; color:#374151; font-size:15px; font-weight:500;">Features</a>
+        <a href="InvestiGo About.dc.html" style="text-decoration:none; color:#374151; font-size:15px; font-weight:500;">How it works</a>
+        <a href="#faq" style="text-decoration:none; color:#374151; font-size:15px; font-weight:500;">FAQ</a>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <a href="InvestiGo Login.dc.html" style="text-decoration:none; color:#0A2540; font-size:15px; font-weight:600;">Log in</a>
+        <a href="InvestiGo Lesson Path.dc.html" style="text-decoration:none; background:#0A2540; color:#fff; padding:11px 20px; border-radius:12px; font-size:14px; font-weight:700;">Start Learning Free</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  
+
+  <!-- TRUST STRIP -->
+  <div style="max-width:1200px; margin:0 auto; padding:88px 32px 100px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;">
+    <div>
+      <div style="display:inline-flex; align-items:center; gap:8px; background:#F0FDF4; color:#166534; font-size:13px; font-weight:700; padding:7px 14px; border-radius:999px; margin-bottom:22px;">
+        <span>🟢</span><span>Live market data · AI-powered</span>
+      </div>
+      <h1 style="font-size:56px; line-height:1.05; font-weight:900; color:#0A2540; margin:0 0 22px; letter-spacing:-0.02em;">Learn Investing<br>Without Risk.</h1>
+      <p style="font-size:19px; line-height:1.6; color:#6B7280; margin:0 0 34px; max-width:460px;">Practice with $1,000 virtual money while learning from AI, real stock prices, zero real risk.</p>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="InvestiGo Lesson Path.dc.html" style="text-decoration:none; background:#22C55E; color:#fff; padding:16px 28px; border-radius:14px; font-size:16px; font-weight:700; box-shadow:0 10px 24px rgba(34,197,94,0.28);">Start Learning Free</a>
+        <a href="#" style="text-decoration:none; background:#fff; color:#0A2540; border:1px solid #E5E7EB; padding:16px 28px; border-radius:14px; font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px;">▶ Watch Demo</a>
+      </div>
+      <div style="display:flex; gap:28px; margin-top:40px;">
+        <div><div style="font-size:22px; font-weight:800; color:#0A2540;">200K+</div><div style="font-size:13px; color:#6B7280;">Learners</div></div>
+        <div><div style="font-size:22px; font-weight:800; color:#0A2540;">4.9★</div><div style="font-size:13px; color:#6B7280;">App rating</div></div>
+        <div><div style="font-size:22px; font-weight:800; color:#0A2540;">$1,000</div><div style="font-size:13px; color:#6B7280;">Virtual start</div></div>
+      </div>
+    </div>
+
+    <div style="position:relative; height:480px;">
+      <div style="position:absolute; left:50%; top:0; transform:translateX(-50%); width:280px; height:460px; background:#0A2540; border-radius:36px; padding:14px; box-shadow:0 30px 60px rgba(10,37,64,0.25);">
+        <div style="width:100%; height:100%; background:#FFFFFF; border-radius:24px; overflow:hidden; padding:20px 16px; box-sizing:border-box;">
+          <div style="font-size:12px; color:#6B7280; margin-bottom:4px;">Portfolio Value</div>
+          <div style="font-size:26px; font-weight:800; color:#0A2540; margin-bottom:2px;">$1,284.60</div>
+          <div style="font-size:13px; color:#22C55E; font-weight:700; margin-bottom:16px;">▲ +28.4% all time</div>
+          <svg width="100%" height="80" viewBox="0 0 240 80">
+            <polyline points="0,60 30,55 60,58 90,40 120,45 150,20 180,25 210,8 240,12" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="600" stroke-dashoffset="600" style="animation:drawLine2 2s ease forwards;"></polyline>
+          </svg>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; background:#F5F7FA; border-radius:12px; padding:10px 12px;">
+              <span style="font-size:13px; font-weight:700; color:#1F2937;">AAPL</span>
+              <span style="font-size:13px; font-weight:700; color:#22C55E;">+2.1%</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; background:#F5F7FA; border-radius:12px; padding:10px 12px;">
+              <span style="font-size:13px; font-weight:700; color:#1F2937;">VOO</span>
+              <span style="font-size:13px; font-weight:700; color:#22C55E;">+0.8%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute; left:-30px; top:-42px; background:#fff; border-radius:16px; box-shadow:0 12px 28px rgba(10,37,64,0.14); padding:12px 16px; display:flex; align-items:center; gap:10px; animation:floatSlow 4s ease-in-out infinite; z-index:2;">
+        <span style="font-size:20px;">🏅</span>
+        <div><div style="font-size:12px; font-weight:700; color:#0A2540;">Beginner Investor</div><div style="font-size:11px; color:#6B7280;">Badge unlocked</div></div>
+      </div>
+      <div style="position:absolute; right:-14px; bottom:80px; background:#fff; border-radius:16px; box-shadow:0 12px 28px rgba(10,37,64,0.14); padding:12px 16px; display:flex; align-items:center; gap:10px; animation:floatSlow 4.5s ease-in-out infinite 0.5s;">
+        <span style="font-size:20px;">🔥</span>
+        <div><div style="font-size:12px; font-weight:700; color:#0A2540;">12-day streak</div><div style="font-size:11px; color:#6B7280;">+50 XP today</div></div>
+      </div>
+    </div>
+  </div><div style="border-top:1px solid #E5E7EB; border-bottom:1px solid #E5E7EB; background:#fff;">
+    <div style="max-width:1200px; margin:0 auto; padding:28px 32px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+      <div style="font-size:14px; font-weight:600; color:#6B7280; display:flex; align-items:center; gap:8px;">📈 Live Stock Market Data</div>
+      <div style="font-size:14px; font-weight:600; color:#6B7280; display:flex; align-items:center; gap:8px;">🤖 AI Tutor</div>
+      <div style="font-size:14px; font-weight:600; color:#6B7280; display:flex; align-items:center; gap:8px;">🎮 Gamified Learning</div>
+      <div style="font-size:14px; font-weight:600; color:#6B7280; display:flex; align-items:center; gap:8px;">💼 Virtual Portfolio</div>
+      <div style="font-size:14px; font-weight:600; color:#6B7280; display:flex; align-items:center; gap:8px;">🎓 Certifications</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <div style="max-width:1000px; margin:0 auto; padding:110px 32px 70px; text-align:center;">
+    <h2 style="font-size:38px; font-weight:800; color:#0A2540; margin:0 0 16px; letter-spacing:-0.01em;">Why most people never start investing</h2>
+    <p style="font-size:17px; color:#6B7280; margin:0 0 56px;">It's not a lack of money. It's a lack of confidence.</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:20px; padding:26px 20px; text-align:left;">
+        <div style="font-size:26px; margin-bottom:14px;">😰</div>
+        <div style="font-size:15px; font-weight:700; color:#0A2540; margin-bottom:6px;">Fear of losing money</div>
+        <div style="font-size:13px; color:#6B7280; line-height:1.5;">One wrong move feels catastrophic when it's real cash.</div>
+      </div>
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:20px; padding:26px 20px; text-align:left;">
+        <div style="font-size:26px; margin-bottom:14px;">🌀</div>
+        <div style="font-size:15px; font-weight:700; color:#0A2540; margin-bottom:6px;">Information overload</div>
+        <div style="font-size:13px; color:#6B7280; line-height:1.5;">Endless articles and hot takes, no clear starting point.</div>
+      </div>
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:20px; padding:26px 20px; text-align:left;">
+        <div style="font-size:26px; margin-bottom:14px;">📖</div>
+        <div style="font-size:15px; font-weight:700; color:#0A2540; margin-bottom:6px;">Financial jargon</div>
+        <div style="font-size:13px; color:#6B7280; line-height:1.5;">P/E ratios and dividend yields shouldn't require a dictionary.</div>
+      </div>
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:20px; padding:26px 20px; text-align:left;">
+        <div style="font-size:26px; margin-bottom:14px;">🎯</div>
+        <div style="font-size:15px; font-weight:700; color:#0A2540; margin-bottom:6px;">No practical experience</div>
+        <div style="font-size:13px; color:#6B7280; line-height:1.5;">Books explain investing. They don't let you practice it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLUTION / FEATURES -->
+  <div id="features" style="background:#0A2540; padding:110px 32px;">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div style="text-align:center; margin-bottom:60px;">
+        <h2 style="font-size:38px; font-weight:800; color:#fff; margin:0 0 16px; letter-spacing:-0.01em;">How we solve it</h2>
+        <p style="font-size:17px; color:#94A3B8; margin:0;">Everything you need to go from curious to confident.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+        <div style="background:#0F3050; border-radius:20px; padding:28px 22px;">
+          <div style="width:44px; height:44px; border-radius:12px; background:#3B82F6; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;">🤖</div>
+          <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:8px;">AI Teacher</div>
+          <div style="font-size:13px; color:#94A3B8; line-height:1.5;">Explains any concept, adapts to how you learn.</div>
+        </div>
+        <div style="background:#0F3050; border-radius:20px; padding:28px 22px;">
+          <div style="width:44px; height:44px; border-radius:12px; background:#22C55E; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;">💼</div>
+          <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:8px;">Virtual Portfolio</div>
+          <div style="font-size:13px; color:#94A3B8; line-height:1.5;">$1,000 virtual cash, real live prices.</div>
+        </div>
+        <div style="background:#0F3050; border-radius:20px; padding:28px 22px;">
+          <div style="width:44px; height:44px; border-radius:12px; background:#F4B400; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;">🎮</div>
+          <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:8px;">Daily Games</div>
+          <div style="font-size:13px; color:#94A3B8; line-height:1.5;">Market scenarios, quizzed daily, streaks tracked.</div>
+        </div>
+        <div style="background:#0F3050; border-radius:20px; padding:28px 22px;">
+          <div style="width:44px; height:44px; border-radius:12px; background:#8B5CF6; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;">🎓</div>
+          <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:8px;">Certifications</div>
+          <div style="font-size:13px; color:#94A3B8; line-height:1.5;">Shareable certificates as you level up.</div>
+        </div>
+        <div style="background:#0F3050; border-radius:20px; padding:28px 22px;">
+          <div style="width:44px; height:44px; border-radius:12px; background:#EF4444; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;">🏅</div>
+          <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:8px;">Achievements</div>
+          <div style="font-size:13px; color:#94A3B8; line-height:1.5;">Unlockable badges that mark real progress.</div>
+        </div>
+        <div style="background:#0F3050; border-radius:20px; padding:28px 22px;">
+          <div style="width:44px; height:44px; border-radius:12px; background:#3B82F6; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;">📈</div>
+          <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:8px;">Real Market Data</div>
+          <div style="font-size:13px; color:#94A3B8; line-height:1.5;">Practice trades reflect actual live prices.</div>
+        </div>
+        <div style="background:#0F3050; border-radius:20px; padding:28px 22px;">
+          <div style="width:44px; height:44px; border-radius:12px; background:#22C55E; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;">📊</div>
+          <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:8px;">Progress Tracking</div>
+          <div style="font-size:13px; color:#94A3B8; line-height:1.5;">See exactly what you know and what's next.</div>
+        </div>
+        <div style="background:#0F3050; border-radius:20px; padding:28px 22px;">
+          <div style="width:44px; height:44px; border-radius:12px; background:#F4B400; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;">🗺️</div>
+          <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:8px;">Learning Paths</div>
+          <div style="font-size:13px; color:#94A3B8; line-height:1.5;">Beginner to advanced, structured step by step.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOURNEY TIMELINE -->
+  <div id="journey" style="max-width:1000px; margin:0 auto; padding:110px 32px;">
+    <div style="text-align:center; margin-bottom:64px;">
+      <h2 style="font-size:38px; font-weight:800; color:#0A2540; margin:0 0 16px; letter-spacing:-0.01em;">Your learning journey</h2>
+      <p style="font-size:17px; color:#6B7280; margin:0;">Structured like a game. Paced like real learning.</p>
+    </div>
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; position:relative;">
+      <div style="position:absolute; top:28px; left:56px; right:56px; height:3px; background:#E5E7EB;"></div>
+      <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:14px; flex:1;">
+        <div style="width:56px; height:56px; border-radius:50%; background:#22C55E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; box-shadow:0 8px 18px rgba(34,197,94,0.3);">1</div>
+        <div style="font-size:14px; font-weight:700; color:#0A2540;">Beginner</div>
+      </div>
+      <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:14px; flex:1;">
+        <div style="width:56px; height:56px; border-radius:50%; background:#3B82F6; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; box-shadow:0 8px 18px rgba(59,130,246,0.3);">2</div>
+        <div style="font-size:14px; font-weight:700; color:#0A2540;">Intermediate</div>
+      </div>
+      <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:14px; flex:1;">
+        <div style="width:56px; height:56px; border-radius:50%; background:#8B5CF6; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; box-shadow:0 8px 18px rgba(139,92,246,0.3);">3</div>
+        <div style="font-size:14px; font-weight:700; color:#0A2540;">Advanced</div>
+      </div>
+      <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:14px; flex:1;">
+        <div style="width:56px; height:56px; border-radius:50%; background:#F4B400; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; box-shadow:0 8px 18px rgba(244,180,0,0.3);">🎓</div>
+        <div style="font-size:14px; font-weight:700; color:#0A2540;">Certified Investor</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div style="background:#F5F7FA; padding:100px 32px;">
+    <div style="max-width:1100px; margin:0 auto;">
+      <h2 style="font-size:34px; font-weight:800; color:#0A2540; margin:0 0 48px; text-align:center; letter-spacing:-0.01em;">Loved by first-time investors</h2>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px;">
+        <div style="background:#fff; border-radius:20px; padding:26px; box-shadow:0 4px 14px rgba(10,37,64,0.05);">
+          <div style="color:#F4B400; margin-bottom:12px;">★★★★★</div>
+          <p style="font-size:15px; color:#1F2937; line-height:1.6; margin:0 0 16px;">"I finally understand what an ETF actually is — and I practiced buying one without risking a cent."</p>
+          <div style="font-size:13px; font-weight:700; color:#0A2540;">Maya R.</div>
+          <div style="font-size:12px; color:#6B7280;">First-time investor</div>
+        </div>
+        <div style="background:#fff; border-radius:20px; padding:26px; box-shadow:0 4px 14px rgba(10,37,64,0.05);">
+          <div style="color:#F4B400; margin-bottom:12px;">★★★★★</div>
+          <p style="font-size:15px; color:#1F2937; line-height:1.6; margin:0 0 16px;">"The streaks got me hooked the way Duolingo did. Except now I actually know how to diversify."</p>
+          <div style="font-size:13px; font-weight:700; color:#0A2540;">Devon K.</div>
+          <div style="font-size:12px; color:#6B7280;">28, engineer</div>
+        </div>
+        <div style="background:#fff; border-radius:20px; padding:26px; box-shadow:0 4px 14px rgba(10,37,64,0.05);">
+          <div style="color:#F4B400; margin-bottom:12px;">★★★★★</div>
+          <p style="font-size:15px; color:#1F2937; line-height:1.6; margin:0 0 16px;">"I was terrified of the stock market. Now I have a real strategy and a certificate to prove it."</p>
+          <div style="font-size:13px; font-weight:700; color:#0A2540;">Priya S.</div>
+          <div style="font-size:12px; color:#6B7280;">Grad student</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION / FREE FOR EVERYONE -->
+  <div id="mission" style="max-width:900px; margin:0 auto; padding:110px 32px; text-align:center;">
+    <div style="display:inline-flex; align-items:center; gap:8px; background:#F0FDF4; color:#166534; font-size:13px; font-weight:700; padding:7px 14px; border-radius:999px; margin-bottom:22px;">
+      <span>💚</span><span>Free for everyone</span>
+    </div>
+    <h2 style="font-size:38px; font-weight:800; color:#0A2540; margin:0 0 18px; letter-spacing:-0.01em;">InvestiGo is 100% free.</h2>
+    <p style="font-size:17px; line-height:1.65; color:#6B7280; margin:0 auto; max-width:620px;">We're building an economy where everyone learns to invest without fear, not one where financial education is a luxury. Every lesson, quiz, AI tutor conversation, and virtual dollar is free, for as long as InvestiGo exists.</p>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq" style="background:#F5F7FA; padding:100px 32px;">
+    <div style="max-width:760px; margin:0 auto;">
+      <h2 style="font-size:34px; font-weight:800; color:#0A2540; margin:0 0 40px; text-align:center; letter-spacing:-0.01em;">Frequently asked questions</h2>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div style="background:#fff; border-radius:16px; padding:20px 24px;">
+          <div style="font-size:15px; font-weight:700; color:#0A2540; margin-bottom:8px;">Is this real money?</div>
+          <div style="font-size:14px; color:#6B7280; line-height:1.6;">No. InvestiGo is an education platform,&nbsp; you practice with $1,000 in virtual cash against real, live market prices. No real money is ever at risk.</div>
+        </div>
+        <div style="background:#fff; border-radius:16px; padding:20px 24px;">
+          <div style="font-size:15px; font-weight:700; color:#0A2540; margin-bottom:8px;">Do I need any experience?</div>
+          <div style="font-size:14px; color:#6B7280; line-height:1.6;">None at all. Lessons start from "what is investing?" and build up gradually, just like a language app.</div>
+        </div>
+        <div style="background:#fff; border-radius:16px; padding:20px 24px;">
+          <div style="font-size:15px; font-weight:700; color:#0A2540; margin-bottom:8px;">What does the certificate mean?</div>
+          <div style="font-size:14px; color:#6B7280; line-height:1.6;">Each level you complete unlocks a shareable certificate you can add to LinkedIn, showing you've mastered that stage of investing knowledge.</div>
+        </div>
+        <div style="background:#fff; border-radius:16px; padding:20px 24px;">
+          <div style="font-size:15px; font-weight:700; color:#0A2540; margin-bottom:8px;">Can I cancel Premium anytime?</div>
+          <div style="font-size:14px; color:#6B7280; line-height:1.6;">Yes, cancel anytime from your profile settings, no questions asked.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div style="max-width:900px; margin:0 auto; padding:100px 32px; text-align:center;">
+    <h2 style="font-size:36px; font-weight:800; color:#0A2540; margin:0 0 16px; letter-spacing:-0.01em;">Ready to invest in yourself?</h2>
+    <p style="font-size:17px; color:#6B7280; margin:0 0 30px;">Start with $1,000 virtual money. Learn as you grow.</p>
+    <a href="InvestiGo Lesson Path.dc.html" style="text-decoration:none; background:#22C55E; color:#fff; padding:18px 32px; border-radius:14px; font-size:17px; font-weight:700; display:inline-block; box-shadow:0 10px 24px rgba(34,197,94,0.28);">Start Learning Free</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="background:#0A2540; padding:60px 32px 36px;">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; margin-bottom:44px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <div style="width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#22C55E,#3B82F6); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:14px;">I</div>
+            <span style="font-size:17px; font-weight:800; color:#fff;">InvestiGo</span>
+          </div>
+          <p style="font-size:13px; color:#94A3B8; line-height:1.6; max-width:280px;">Learn investing by practicing, not by risking real money. An education platform, not a brokerage.</p>
+        </div><div style="width: 162px; height: 131px">
+          <div style="font-size:13px; font-weight:700; color:#fff; margin-bottom:14px;">Product</div>
+          <div style="display:flex; flex-direction:column; gap:10px;"><a href="#" style="text-decoration:none; color:#94A3B8; font-size:13px;">Features</a><a href="#" style="text-decoration:none; color:#94A3B8; font-size:13px;">Certifications</a></div>
+        </div>
+        
+        <div>
+          <div style="font-size:13px; font-weight:700; color:#fff; margin-bottom:14px;">Company</div>
+          <div style="display:flex; flex-direction:column; gap:10px;"><a href="InvestiGo About.dc.html" style="text-decoration:none; color:#94A3B8; font-size:13px;">About</a><a href="#" style="text-decoration:none; color:#94A3B8; font-size:13px;">Careers</a><a href="#" style="text-decoration:none; color:#94A3B8; font-size:13px;">Blog</a></div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #1E3A5C; padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div style="font-size:12px; color:#64748B;">© 2026 InvestiGo. Not a broker-dealer. Educational simulation only.</div>
+        
+        
+      </div>
+    </div><div style="font-size: 12px; color: #64748B; width: 100%; text-align: left; margin-top: 8px">Created by Shreya Girish Nadkarni</div>
+  </div>
+
+</div>
+
+</x-dc>
+</body>
+</html>

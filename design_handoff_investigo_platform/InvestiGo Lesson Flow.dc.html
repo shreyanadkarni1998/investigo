@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity:1; } 100% { transform: translateY(520px) rotate(360deg); opacity:0; } }
+    @keyframes popIn { 0% { transform: scale(.6); opacity:0; } 60% { transform: scale(1.06); opacity:1; } 100% { transform: scale(1); } }
+    @keyframes drawLine { from { stroke-dashoffset: 480; } to { stroke-dashoffset: 0; } }
+    @keyframes floatUp { 0% { transform: translateY(8px); opacity:0; } 100% { transform: translateY(0); opacity:1; } }
+    body { margin:0; background:#F5F7FA; font-family:'Inter',sans-serif; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; width:100%; display:flex; align-items:flex-start; justify-content:center; padding:40px 20px; box-sizing:border-box;" data-screen-label="Lesson Flow">
+
+  <div style="width:100%; max-width:640px; background:#FFFFFF; border-radius:28px; box-shadow:0 20px 60px rgba(10,37,64,0.10); overflow:hidden; display:flex; flex-direction:column; min-height:720px;">
+
+    <!-- Header: close + progress + streak/xp -->
+    <div style="display:flex; align-items:center; gap:14px; padding:22px 28px 16px; border-bottom:1px solid #E5E7EB;">
+      <button onClick="{{ exitLesson }}" style="width:36px; height:36px; border-radius:12px; border:none; background:#F5F7FA; color:#6B7280; font-size:18px; font-weight:700; cursor:pointer; flex:none;" style-hover="background:#E5E7EB;">×</button>
+      <div style="flex:1; height:10px; background:#E5E7EB; border-radius:999px; overflow:hidden;">
+        <div style="height:100%; background:linear-gradient(90deg,#22C55E,#3B82F6); border-radius:999px; transition:width .5s ease;" style="{{ progressBarStyle }}"></div>
+      </div>
+      <div style="flex:none; display:flex; align-items:center; gap:6px; background:#FEF3C7; color:#92400E; padding:6px 12px; border-radius:999px; font-size:13px; font-weight:700;">
+        <span>🔥</span><span>{{ streak }}</span>
+      </div>
+    </div>
+
+    <!-- SLIDE STAGES -->
+    <sc-if value="{{ isSlide0 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; padding:36px 36px 28px;">
+        <div style="align-self:flex-start; background:#EFF6FF; color:#3B82F6; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; margin-bottom:20px;">Concept · Slide 1 of 4</div>
+        <div style="width:100%; height:200px; border-radius:20px; background:repeating-linear-gradient(135deg,#EFF6FF,#EFF6FF 10px,#F5F7FA 10px,#F5F7FA 20px); border:1px solid #E5E7EB; display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+          <span style="font-family:ui-monospace,monospace; font-size:12px; color:#6B7280;">illustration: seed growing into plant</span>
+        </div>
+        <h1 style="font-size:32px; font-weight:800; color:#0A2540; margin:0 0 14px; line-height:1.15;">What is Investing?</h1>
+        <p style="font-size:17px; line-height:1.6; color:#1F2937; margin:0;">Investing means putting your money to work today so it can grow into more money tomorrow. Instead of letting cash sit idle, you use it to buy assets — like stocks — that can increase in value over time.</p>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goNext }}" style="width:100%; padding:18px; border:none; border-radius:16px; background:#0A2540; color:#FFFFFF; font-size:17px; font-weight:700; cursor:pointer; margin-top:24px;" style-hover="background:#123a5e;">Continue</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSlide1 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; padding:36px 36px 28px;">
+        <div style="align-self:flex-start; background:#F0FDF4; color:#22C55E; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; margin-bottom:20px;">Analogy · Slide 2 of 4</div>
+        <div style="width:100%; height:200px; border-radius:20px; background:repeating-linear-gradient(135deg,#F0FDF4,#F0FDF4 10px,#F5F7FA 10px,#F5F7FA 20px); border:1px solid #E5E7EB; display:flex; align-items:center; justify-content:center; margin-bottom:28px;">
+          <span style="font-family:ui-monospace,monospace; font-size:12px; color:#6B7280;">illustration: person planting coin-seed in pot</span>
+        </div>
+        <h1 style="font-size:28px; font-weight:800; color:#0A2540; margin:0 0 14px; line-height:1.2;">Think of it like planting a seed</h1>
+        <p style="font-size:17px; line-height:1.6; color:#1F2937; margin:0 0 16px;">You plant a small seed (your money), give it time and patience, and it grows into something bigger than what you started with.</p>
+        <div style="background:#F5F7FA; border-radius:16px; padding:18px 20px; display:flex; gap:12px; align-items:flex-start;">
+          <span style="font-size:20px;">☕</span>
+          <p style="margin:0; font-size:15px; line-height:1.55; color:#6B7280;"><strong style="color:#1F2937;">Real example:</strong> If you'd bought $100 of stock in a small coffee chain before it became a nationwide brand, that seed could have grown into a small forest.</p>
+        </div>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goNext }}" style="width:100%; padding:18px; border:none; border-radius:16px; background:#0A2540; color:#FFFFFF; font-size:17px; font-weight:700; cursor:pointer; margin-top:24px;" style-hover="background:#123a5e;">Continue</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSlide2 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; padding:36px 36px 28px;">
+        <div style="align-self:flex-start; background:#EFF6FF; color:#3B82F6; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; margin-bottom:20px;">Market Example · Slide 3 of 4</div>
+        <div style="width:100%; height:200px; border-radius:20px; background:#0A2540; border:1px solid #E5E7EB; display:flex; align-items:center; justify-content:center; margin-bottom:28px; position:relative; overflow:hidden;">
+          <svg width="100%" height="100%" viewBox="0 0 320 160" style="position:absolute; inset:0;">
+            <polyline points="10,130 60,120 100,125 150,90 200,95 250,55 310,30" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="480" stroke-dashoffset="480" style="animation:drawLine 1.8s ease forwards;"></polyline>
+          </svg>
+          <span style="position:absolute; top:12px; left:16px; color:#94A3B8; font-family:ui-monospace,monospace; font-size:11px;">$1,000 invested · 10yr growth</span>
+          <span style="position:absolute; bottom:12px; right:16px; color:#22C55E; font-family:ui-monospace,monospace; font-size:18px; font-weight:700;">≈ $2,594</span>
+        </div>
+        <h1 style="font-size:28px; font-weight:800; color:#0A2540; margin:0 0 14px; line-height:1.2;">Markets grow over time</h1>
+        <p style="font-size:17px; line-height:1.6; color:#1F2937; margin:0;">Historically, a diversified stock market index has grown by about 10% a year on average. $1,000 invested and left alone can roughly double in under 10 years — even with bumps along the way.</p>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goNext }}" style="width:100%; padding:18px; border:none; border-radius:16px; background:#0A2540; color:#FFFFFF; font-size:17px; font-weight:700; cursor:pointer; margin-top:24px;" style-hover="background:#123a5e;">Continue</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSlide3 }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; padding:36px 36px 28px;">
+        <div style="align-self:flex-start; background:#FEF3C7; color:#92400E; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; margin-bottom:20px;">Key Takeaways · Slide 4 of 4</div>
+        <h1 style="font-size:28px; font-weight:800; color:#0A2540; margin:0 0 20px; line-height:1.2;">Before you move on</h1>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
+          <sc-for list="{{ takeaways }}" as="t" hint-placeholder-count="4">
+            <div style="display:flex; gap:12px; align-items:flex-start; background:#F5F7FA; border-radius:14px; padding:14px 16px;">
+              <div style="width:22px; height:22px; border-radius:999px; background:#22C55E; color:#fff; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none; margin-top:1px;">✓</div>
+              <p style="margin:0; font-size:15px; line-height:1.5; color:#1F2937;">{{ t.text }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#F3E8FF; border-radius:16px; padding:16px 18px; display:flex; gap:10px; align-items:flex-start;">
+          <span style="font-size:18px;">💡</span>
+          <p style="margin:0; font-size:14px; line-height:1.5; color:#6B21A8;"><strong>Memory tip:</strong> Investing is planting money seeds — patience grows wealth.</p>
+        </div>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goNext }}" style="width:100%; padding:18px; border:none; border-radius:16px; background:#22C55E; color:#FFFFFF; font-size:17px; font-weight:700; cursor:pointer; margin-top:24px;" style-hover="background:#16a34a;">Start Quiz</button>
+      </div>
+    </sc-if>
+
+    <!-- QUIZ STAGE -->
+    <sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; padding:36px 36px 28px;">
+        <div style="align-self:flex-start; background:#EEF2FF; color:#3B82F6; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; margin-bottom:20px;">AI Quiz · Question {{ quizDisplayIndex }} of {{ quizTotal }}</div>
+        <h1 style="font-size:24px; font-weight:800; color:#0A2540; margin:0 0 22px; line-height:1.35;">{{ quizQuestion.prompt }}</h1>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <sc-for list="{{ quizQuestion.options }}" as="opt" hint-placeholder-count="4">
+            <button onClick="{{ opt.onSelect }}" disabled="{{ answerLocked }}" style="{{ opt.style }}">
+              <span>{{ opt.label }}</span>
+              <sc-if value="{{ opt.showMark }}" hint-placeholder-val="{{ false }}"><span>{{ opt.mark }}</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ showFeedback }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:22px; border-radius:20px; padding:22px; animation:popIn .4s ease;" style="{{ feedbackCardStyle }}">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+              <span style="font-size:24px;">{{ feedbackEmoji }}</span>
+              <span style="font-size:18px; font-weight:800; color:{{ feedbackColor }};">{{ feedbackTitle }}</span>
+            </div>
+            <p style="margin:0 0 10px; font-size:15px; line-height:1.55; color:#1F2937;">{{ feedbackWhy }}</p>
+            <p style="margin:0 0 10px; font-size:15px; line-height:1.55; color:#1F2937;">{{ feedbackExample }}</p>
+            <div style="background:rgba(255,255,255,0.6); border-radius:12px; padding:12px 14px; display:flex; gap:8px; align-items:flex-start;">
+              <span style="font-size:15px;">{{ feedbackTipEmoji }}</span>
+              <p style="margin:0; font-size:14px; line-height:1.5; color:#374151;">{{ feedbackTip }}</p>
+            </div>
+            <button onClick="{{ feedbackButtonAction }}" style="width:100%; padding:16px; border:none; border-radius:14px; font-size:16px; font-weight:700; cursor:pointer; margin-top:18px; color:#fff;" style="{{ feedbackButtonStyle }}" style-hover="filter:brightness(0.94);">{{ feedbackButtonLabel }}</button>
+          </div>
+        </sc-if>
+
+        <div style="flex:1;"></div>
+      </div>
+    </sc-if>
+
+    <!-- SUMMARY STAGE -->
+    <sc-if value="{{ isSummary }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; padding:44px 36px 28px; text-align:center;">
+        <div style="width:88px; height:88px; border-radius:50%; background:#F0FDF4; display:flex; align-items:center; justify-content:center; font-size:40px; margin-bottom:22px;">📊</div>
+        <h1 style="font-size:26px; font-weight:800; color:#0A2540; margin:0 0 10px;">Lesson complete!</h1>
+        <p style="font-size:16px; color:#6B7280; margin:0 0 28px; max-width:400px;">You nailed {{ correctCount }} of {{ quizTotal }} questions on your first pass. Here's what you learned:</p>
+        <div style="width:100%; display:flex; flex-direction:column; gap:10px; text-align:left; margin-bottom:8px;">
+          <sc-for list="{{ takeaways }}" as="t" hint-placeholder-count="4">
+            <div style="display:flex; gap:10px; align-items:flex-start; background:#F5F7FA; border-radius:12px; padding:12px 14px;">
+              <span style="color:#22C55E; font-weight:800;">✓</span>
+              <p style="margin:0; font-size:14px; line-height:1.5; color:#1F2937;">{{ t.text }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:1;"></div>
+        <button onClick="{{ goToReward }}" style="width:100%; padding:18px; border:none; border-radius:16px; background:#0A2540; color:#FFFFFF; font-size:17px; font-weight:700; cursor:pointer; margin-top:24px;" style-hover="background:#123a5e;">Claim Your Reward</button>
+      </div>
+    </sc-if>
+
+    <!-- REWARD STAGE -->
+    <sc-if value="{{ isReward }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; position:relative; display:flex; flex-direction:column; align-items:center; padding:48px 36px 32px; text-align:center; overflow:hidden; background:linear-gradient(180deg,#FFFFFF 0%,#F5F7FA 100%);">
+        <sc-for list="{{ confetti }}" as="c" hint-placeholder-count="24">
+          <div style="{{ c.style }}"></div>
+        </sc-for>
+        <div style="width:100px; height:100px; border-radius:28px; background:linear-gradient(135deg,#F4B400,#F59E0B); display:flex; align-items:center; justify-content:center; font-size:46px; margin-bottom:22px; box-shadow:0 12px 28px rgba(244,180,0,0.35); animation:popIn .5s ease;">🏅</div>
+        <h1 style="font-size:26px; font-weight:800; color:#0A2540; margin:0 0 6px;">Badge earned!</h1>
+        <p style="font-size:16px; color:#6B7280; margin:0 0 28px;">Beginner Investor</p>
+
+        <div style="display:flex; gap:14px; width:100%; margin-bottom:10px;">
+          <div style="flex:1; background:#EEF2FF; border-radius:16px; padding:18px; animation:floatUp .5s ease .1s both;">
+            <div style="font-size:22px; font-weight:800; color:#3B82F6;">+{{ xpEarned }} XP</div>
+            <div style="font-size:12px; color:#6B7280; margin-top:4px;">Experience</div>
+          </div>
+          <div style="flex:1; background:#FEF9E7; border-radius:16px; padding:18px; animation:floatUp .5s ease .2s both;">
+            <div style="font-size:22px; font-weight:800; color:#92400E;">+{{ coinsEarned }} 🪙</div>
+            <div style="font-size:12px; color:#6B7280; margin-top:4px;">Coins</div>
+          </div>
+        </div>
+        <p style="font-size:14px; color:#8B5CF6; font-weight:600; margin:6px 0 0;">🔓 Next lesson unlocked</p>
+        <div style="flex:1;"></div>
+        <button onClick="{{ exitLesson }}" style="width:100%; padding:18px; border:none; border-radius:16px; background:#22C55E; color:#FFFFFF; font-size:17px; font-weight:700; cursor:pointer; margin-top:24px;" style-hover="background:#16a34a;">Back to Path</button>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const QUESTIONS = [
+  {
+    prompt: "What best describes investing?",
+    options: [
+      { id: 'a', label: 'Putting money in a savings account' },
+      { id: 'b', label: 'Using money to buy assets that can grow in value' },
+      { id: 'c', label: 'Spending money on things you need' },
+      { id: 'd', label: 'Borrowing money from a bank' }
+    ],
+    correct: 'b',
+    correctFeedback: {
+      why: "Exactly! Investing means putting your money into assets — like stocks or funds — that have the potential to grow in value over time.",
+      example: "Real-world example: buying shares of a company means you own a small piece of it, and its value can rise as the business grows.",
+      tip: "Fun fact: the word 'invest' comes from Latin for 'to clothe' — you're dressing your money up to work for you."
+    },
+    wrongFeedback: {
+      why: "Not quite. A savings account, spending, and borrowing don't grow your money by owning assets — that's what investing does.",
+      example: "The correct answer is B: investing means buying assets, like stocks, that can increase in value over time.",
+      tip: "Memory trick: Saving keeps money safe. Investing puts it to work."
+    }
+  },
+  {
+    prompt: "Why does starting early matter when investing?",
+    options: [
+      { id: 'a', label: 'Because prices are lower in the morning' },
+      { id: 'b', label: 'Because your money has more time to grow through compounding' },
+      { id: 'c', label: 'Because early investors get free stocks' },
+      { id: 'd', label: "It doesn't matter when you start" }
+    ],
+    correct: 'b',
+    correctFeedback: {
+      why: "Right! The earlier you invest, the more time compounding has to turn your returns into even bigger returns.",
+      example: "Example: $1,000 invested at 25 can grow far larger by 65 than the same $1,000 invested at 45 — same rate, more time.",
+      tip: "Fun fact: Einstein reportedly called compound interest one of the most powerful forces in finance."
+    },
+    wrongFeedback: {
+      why: "Not quite — it's not about time of day or free stocks. Timing matters because of compounding.",
+      example: "The correct answer is B: starting early gives compounding more time to work in your favor.",
+      tip: "Memory trick: Time in the market beats timing the market."
+    }
+  },
+  {
+    prompt: "Stock markets can dip in the short term. Why is investing still worth it?",
+    options: [
+      { id: 'a', label: 'Markets never actually go down' },
+      { id: 'b', label: 'Historically, markets trend upward over the long term' },
+      { id: 'c', label: 'You should sell the moment prices drop' },
+      { id: 'd', label: 'Short-term losses are always permanent' }
+    ],
+    correct: 'b',
+    correctFeedback: {
+      why: "Correct! Markets do dip — sometimes sharply — but historically they've trended upward over long periods.",
+      example: "Example: despite crashes in 2008 and 2020, major indexes went on to reach new highs within a few years.",
+      tip: "Fun fact: staying invested through downturns has historically outperformed trying to time the exact bottom."
+    },
+    wrongFeedback: {
+      why: "Not quite — markets absolutely do go down sometimes, and panic-selling often locks in losses.",
+      example: "The correct answer is B: short-term dips are normal, but long-term trends have historically been upward.",
+      tip: "Memory trick: Zoom out. A bad week rarely matters over a 10-year chart."
+    }
+  }
+];
+
+const TAKEAWAYS = [
+  { text: "Investing = growing money over time by owning assets, not just saving it." },
+  { text: "The earlier you start, the more time compounding has to work in your favor." },
+  { text: "Markets dip short-term but have historically trended upward long-term." },
+  { text: "You don't need to be rich to start — even small amounts count." }
+];
+
+const STAGES = ['slide0','slide1','slide2','slide3','quiz','summary','reward'];
+
+class Component extends DCLogic {
+  state = {
+    stageIndex: 0,
+    quizIndex: 0,
+    selectedOptionId: null,
+    answerState: 'idle', // idle | correct | wrong
+    correctCount: 0,
+    confetti: null
+  };
+
+  goNext = () => {
+    this.setState(s => ({ stageIndex: Math.min(s.stageIndex + 1, STAGES.length - 1) }));
+  };
+
+  exitLesson = () => {
+    this.setState({
+      stageIndex: 0, quizIndex: 0, selectedOptionId: null,
+      answerState: 'idle', correctCount: 0, confetti: null
+    });
+  };
+
+  selectOption = (optId) => {
+    if (this.state.answerState !== 'idle') return;
+    const q = QUESTIONS[this.state.quizIndex];
+    const isCorrect = optId === q.correct;
+    this.setState(s => ({
+      selectedOptionId: optId,
+      answerState: isCorrect ? 'correct' : 'wrong',
+      correctCount: isCorrect ? s.correctCount + 1 : s.correctCount
+    }));
+  };
+
+  tryAgain = () => {
+    this.setState({ selectedOptionId: null, answerState: 'idle' });
+  };
+
+  continueQuiz = () => {
+    const nextIndex = this.state.quizIndex + 1;
+    if (nextIndex >= QUESTIONS.length) {
+      this.setState({ stageIndex: STAGES.indexOf('summary') });
+    } else {
+      this.setState({ quizIndex: nextIndex, selectedOptionId: null, answerState: 'idle' });
+    }
+  };
+
+  goToReward = () => {
+    const pieces = Array.from({ length: 28 }).map((_, i) => {
+      const colors = ['#22C55E', '#3B82F6', '#F4B400', '#8B5CF6', '#EF4444'];
+      const left = Math.round(Math.random() * 100);
+      const delay = (Math.random() * 0.6).toFixed(2);
+      const dur = (1.4 + Math.random() * 0.8).toFixed(2);
+      const size = 6 + Math.round(Math.random() * 6);
+      const color = colors[i % colors.length];
+      return {
+        style: `position:absolute; top:-10px; left:${left}%; width:${size}px; height:${size}px; background:${color}; border-radius:2px; animation:fall ${dur}s ease-in ${delay}s forwards;`
+      };
+    });
+    this.setState({ stageIndex: STAGES.indexOf('reward'), confetti: pieces });
+  };
+
+  buildOption(opt, q) {
+    const { selectedOptionId, answerState } = this.state;
+    const isSelected = selectedOptionId === opt.id;
+    const isTheCorrectOne = opt.id === q.correct;
+    let bg = '#FFFFFF', border = '#E5E7EB', color = '#1F2937', mark = '', showMark = false;
+
+    if (answerState !== 'idle') {
+      if (isTheCorrectOne) {
+        bg = '#F0FDF4'; border = '#22C55E'; color = '#166534'; mark = '✓'; showMark = true;
+      } else if (isSelected && answerState === 'wrong') {
+        bg = '#FEF2F2'; border = '#EF4444'; color = '#991B1B'; mark = '✕'; showMark = true;
+      } else {
+        color = '#9CA3AF';
+      }
+    }
+
+    const style = `width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 18px; border-radius:14px; border:2px solid ${border}; background:${bg}; color:${color}; font-size:15px; font-weight:600; cursor:pointer; transition:all .15s ease;`;
+
+    return {
+      id: opt.id,
+      label: opt.label,
+      onSelect: () => this.selectOption(opt.id),
+      style,
+      mark,
+      showMark
+    };
+  }
+
+  renderVals() {
+    const stage = STAGES[this.state.stageIndex];
+    const q = QUESTIONS[this.state.quizIndex];
+    const answerState = this.state.answerState;
+    const showFeedback = answerState !== 'idle';
+    const isCorrect = answerState === 'correct';
+    const fb = isCorrect ? q.correctFeedback : q.wrongFeedback;
+
+    const progressSteps = { slide0: 1, slide1: 2, slide2: 3, slide3: 4, quiz: 5 + this.state.quizIndex, summary: 8, reward: 8 };
+    const progressPct = Math.round((progressSteps[stage] / 8) * 100);
+
+    return {
+      streak: 12,
+      progressBarStyle: `height:100%; width:${progressPct}%; background:linear-gradient(90deg,#22C55E,#3B82F6); border-radius:999px; transition:width .5s ease;`,
+
+      isSlide0: stage === 'slide0',
+      isSlide1: stage === 'slide1',
+      isSlide2: stage === 'slide2',
+      isSlide3: stage === 'slide3',
+      isQuiz: stage === 'quiz',
+      isSummary: stage === 'summary',
+      isReward: stage === 'reward',
+
+      takeaways: TAKEAWAYS,
+      goNext: this.goNext,
+      exitLesson: this.exitLesson,
+
+      quizDisplayIndex: this.state.quizIndex + 1,
+      quizTotal: QUESTIONS.length,
+      quizQuestion: {
+        prompt: q.prompt,
+        options: q.options.map(o => this.buildOption(o, q))
+      },
+      answerLocked: showFeedback,
+      showFeedback,
+      feedbackEmoji: isCorrect ? '🎉' : '❌',
+      feedbackTitle: isCorrect ? 'Correct!' : 'Incorrect',
+      feedbackColor: isCorrect ? '#166534' : '#991B1B',
+      feedbackCardStyle: isCorrect ? 'background:#F0FDF4; border:2px solid #BBF7D0;' : 'background:#FEF2F2; border:2px solid #FECACA;',
+      feedbackWhy: fb.why,
+      feedbackExample: fb.example,
+      feedbackTip: fb.tip,
+      feedbackTipEmoji: isCorrect ? '✨' : '🧠',
+      feedbackButtonAction: isCorrect ? this.continueQuiz : this.tryAgain,
+      feedbackButtonLabel: isCorrect ? 'Continue' : 'Try Again',
+      feedbackButtonStyle: isCorrect ? 'background:#22C55E;' : 'background:#EF4444;',
+
+      correctCount: this.state.correctCount,
+      goToReward: this.goToReward,
+
+      xpEarned: 50,
+      coinsEarned: 20,
+      confetti: this.state.confetti || [],
+    };
+  }
+}
+
+</script>
+</body>
+</html>

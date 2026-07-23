@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Inter',sans-serif; background:#F5F7FA; }
+    a { text-decoration:none; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; width:100%; display:flex; justify-content:center; padding:24px 16px 0;" data-screen-label="Profile">
+  <div style="width:100%; max-width:440px; display:flex; flex-direction:column; min-height:calc(100vh - 24px);">
+
+    <div style="font-size:20px; font-weight:800; color:#0A2540; margin-bottom:18px;">Profile</div>
+
+    <!-- Identity card -->
+    <div style="background:#0A2540; border-radius:22px; padding:22px; margin-bottom:16px; display:flex; align-items:center; gap:16px; box-shadow:0 10px 24px rgba(10,37,64,0.18);">
+      <div style="width:64px; height:64px; border-radius:18px; background:linear-gradient(135deg,#22C55E,#3B82F6); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:24px; flex:none;">A</div>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:17px; font-weight:800; color:#fff;">Alex Rivera</div>
+        <div style="font-size:12px; color:#94A3B8; margin-bottom:8px;">Level 4 · Balanced Investor</div>
+        <div style="height:6px; background:#1E3A5C; border-radius:999px; overflow:hidden;"><div style="height:100%; width:64%; background:#22C55E;"></div></div>
+      </div>
+    </div>
+
+    <!-- Stat row -->
+    <div style="display:flex; gap:8px; margin-bottom:20px;">
+      <div style="flex:1; background:#fff; border-radius:14px; padding:12px 8px; text-align:center; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+        <div style="font-size:15px; font-weight:800; color:#3B82F6;">860</div><div style="font-size:10px; color:#6B7280;">XP</div>
+      </div>
+      <div style="flex:1; background:#fff; border-radius:14px; padding:12px 8px; text-align:center; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+        <div style="font-size:15px; font-weight:800; color:#92400E;">12</div><div style="font-size:10px; color:#6B7280;">Streak</div>
+      </div>
+      <div style="flex:1; background:#fff; border-radius:14px; padding:12px 8px; text-align:center; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+        <div style="font-size:15px; font-weight:800; color:#8B5CF6;">6</div><div style="font-size:10px; color:#6B7280;">Badges</div>
+      </div>
+      <div style="flex:1; background:#fff; border-radius:14px; padding:12px 8px; text-align:center; box-shadow:0 2px 8px rgba(10,37,64,0.05);">
+        <div style="font-size:15px; font-weight:800; color:#22C55E;">1</div><div style="font-size:10px; color:#6B7280;">Certificate</div>
+      </div>
+    </div>
+
+    <!-- Progress by phase -->
+    <div style="background:#fff; border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(10,37,64,0.05);">
+      <div style="font-size:13px; font-weight:700; color:#0A2540; margin-bottom:14px;">Learning Progress</div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span style="color:#374151; font-weight:600;">Beginner</span><span style="color:#6B7280;">1/10</span></div>
+          <div style="height:7px; background:#E5E7EB; border-radius:999px; overflow:hidden;"><div style="height:100%; width:10%; background:#22C55E;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span style="color:#9CA3AF; font-weight:600;">Intermediate 🔒</span><span style="color:#9CA3AF;">0/10</span></div>
+          <div style="height:7px; background:#E5E7EB; border-radius:999px; overflow:hidden;"><div style="height:100%; width:0%; background:#3B82F6;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span style="color:#9CA3AF; font-weight:600;">Advanced 🔒</span><span style="color:#9CA3AF;">0/10</span></div>
+          <div style="height:7px; background:#E5E7EB; border-radius:999px; overflow:hidden;"><div style="height:100%; width:0%; background:#8B5CF6;"></div></div>
+        </div>
+      </div>
+      <a href="InvestiGo Lesson Path.dc.html" style="display:block; text-align:center; margin-top:14px; font-size:13px; font-weight:700; color:#3B82F6;">View full path →</a>
+    </div>
+
+    <!-- Achievements -->
+    <div style="background:#fff; border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(10,37,64,0.05);">
+      <div style="font-size:13px; font-weight:700; color:#0A2540; margin-bottom:14px;">Achievements</div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <div style="width:52px; height:52px; border-radius:16px; background:linear-gradient(135deg,#F4B400,#F59E0B); display:flex; align-items:center; justify-content:center; font-size:22px;">🏅</div>
+          <div style="font-size:10px; color:#374151; text-align:center; font-weight:600;">Beginner Investor</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <div style="width:52px; height:52px; border-radius:16px; background:linear-gradient(135deg,#F4B400,#F59E0B); display:flex; align-items:center; justify-content:center; font-size:22px;">🔥</div>
+          <div style="font-size:10px; color:#374151; text-align:center; font-weight:600;">10-Day Streak</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <div style="width:52px; height:52px; border-radius:16px; background:linear-gradient(135deg,#F4B400,#F59E0B); display:flex; align-items:center; justify-content:center; font-size:22px;">💰</div>
+          <div style="font-size:10px; color:#374151; text-align:center; font-weight:600;">First Profit</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; opacity:.4;">
+          <div style="width:52px; height:52px; border-radius:16px; background:#E5E7EB; display:flex; align-items:center; justify-content:center; font-size:22px; color:#9CA3AF;">🔒</div>
+          <div style="font-size:10px; color:#9CA3AF; text-align:center; font-weight:600;">ETF Explorer</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; opacity:.4;">
+          <div style="width:52px; height:52px; border-radius:16px; background:#E5E7EB; display:flex; align-items:center; justify-content:center; font-size:22px; color:#9CA3AF;">🔒</div>
+          <div style="font-size:10px; color:#9CA3AF; text-align:center; font-weight:600;">Diversification Master</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; opacity:.4;">
+          <div style="width:52px; height:52px; border-radius:16px; background:#E5E7EB; display:flex; align-items:center; justify-content:center; font-size:22px; color:#9CA3AF;">🔒</div>
+          <div style="font-size:10px; color:#9CA3AF; text-align:center; font-weight:600;">Quiz Master</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; opacity:.4;">
+          <div style="width:52px; height:52px; border-radius:16px; background:#E5E7EB; display:flex; align-items:center; justify-content:center; font-size:22px; color:#9CA3AF;">🔒</div>
+          <div style="font-size:10px; color:#9CA3AF; text-align:center; font-weight:600;">First Portfolio</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; opacity:.4;">
+          <div style="width:52px; height:52px; border-radius:16px; background:#E5E7EB; display:flex; align-items:center; justify-content:center; font-size:22px; color:#9CA3AF;">🔒</div>
+          <div style="font-size:10px; color:#9CA3AF; text-align:center; font-weight:600;">Certified Beginner</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificates -->
+    <div style="background:#fff; border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(10,37,64,0.05);">
+      <div style="font-size:13px; font-weight:700; color:#0A2540; margin-bottom:12px;">Certificates</div>
+      <div style="display:flex; align-items:center; gap:12px; background:#F5F7FA; border-radius:14px; padding:12px 14px;">
+        <div style="width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,#0A2540,#3B82F6); display:flex; align-items:center; justify-content:center; font-size:18px; flex:none;">🎓</div>
+        <div style="flex:1;"><div style="font-size:13px; font-weight:700; color:#0A2540;">Beginner Investor</div><div style="font-size:11px; color:#6B7280;">Earned in progress · not yet complete</div></div>
+        <div style="font-size:16px; color:#9CA3AF;">›</div>
+      </div>
+    </div>
+
+    <!-- Goals -->
+    <div style="background:#fff; border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(10,37,64,0.05);">
+      <div style="font-size:13px; font-weight:700; color:#0A2540; margin-bottom:12px;">Your Goals</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div style="padding:8px 14px; border-radius:999px; background:#EFF6FF; color:#3B82F6; font-size:12px; font-weight:700;">🕊️ Financial Freedom</div>
+        <div style="padding:8px 14px; border-radius:999px; background:#F0FDF4; color:#166534; font-size:12px; font-weight:700;">💰 Savings</div>
+        <div style="padding:8px 14px; border-radius:999px; background:#F3E8FF; color:#6B21A8; font-size:12px; font-weight:700;">📊 ETFs</div>
+      </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div style="background:#fff; border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(10,37,64,0.05);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div style="font-size:13px; font-weight:700; color:#0A2540;">Weekly Leaderboard</div>
+        <div style="font-size:12px; color:#3B82F6; font-weight:700;">See all</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 0;"><span style="color:#374151;">1. Priya S.</span><span style="font-weight:700; color:#0A2540;">1,240 XP</span></div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 8px; background:#EFF6FF; border-radius:8px;"><span style="color:#0A2540; font-weight:700;">2. You</span><span style="font-weight:700; color:#0A2540;">860 XP</span></div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 0;"><span style="color:#374151;">3. Devon K.</span><span style="font-weight:700; color:#0A2540;">790 XP</span></div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div style="background:#fff; border-radius:20px; padding:18px; margin-bottom:24px; box-shadow:0 2px 10px rgba(10,37,64,0.05);">
+      <div style="font-size:13px; font-weight:700; color:#0A2540; margin-bottom:14px;">Settings</div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid #F5F7FA;">
+          <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:#1F2937; font-weight:600;"><span>🌙</span>Dark Mode</div>
+          <button onClick="{{ toggleDarkMode }}" style="{{ darkModeSwitchStyle }}"><span style="{{ darkModeKnobStyle }}"></span></button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid #F5F7FA;">
+          <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:#1F2937; font-weight:600;"><span>🔔</span>Notifications</div>
+          <button onClick="{{ toggleNotifications }}" style="{{ notifSwitchStyle }}"><span style="{{ notifKnobStyle }}"></span></button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0;">
+          <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:#1F2937; font-weight:600;"><span>🔐</span>Account & Security</div>
+          <div style="font-size:16px; color:#9CA3AF;">›</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="InvestiGo Landing Page.dc.html" style="text-align:center; font-size:13px; font-weight:700; color:#EF4444; margin-bottom:24px;">Log Out</a>
+
+    <div style="flex:1;"></div>
+
+    <!-- Bottom nav -->
+    <div style="position:sticky; bottom:0; background:#fff; border-top:1px solid #E5E7EB; border-radius:20px 20px 0 0; padding:12px 8px 16px; display:flex; justify-content:space-around; margin:0 -16px;">
+      <a href="InvestiGo Dashboard.dc.html" style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#9CA3AF;">
+        <span style="font-size:20px;">🏠</span><span style="font-size:10px; font-weight:700;">Home</span>
+      </a>
+      <a href="InvestiGo Lesson Path.dc.html" style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#9CA3AF;">
+        <span style="font-size:20px;">📚</span><span style="font-size:10px; font-weight:700;">Learn</span>
+      </a>
+      <a href="InvestiGo Virtual Portfolio.dc.html" style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#9CA3AF;">
+        <span style="font-size:20px;">💼</span><span style="font-size:10px; font-weight:700;">Portfolio</span>
+      </a>
+      <a href="InvestiGo Daily Games.dc.html" style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#9CA3AF;">
+        <span style="font-size:20px;">🎮</span><span style="font-size:10px; font-weight:700;">Games</span>
+      </a>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#0A2540;">
+        <span style="font-size:20px;">👤</span><span style="font-size:10px; font-weight:700;">Profile</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { darkMode: false, notifications: true };
+
+  toggleDarkMode = () => this.setState(s => ({ darkMode: !s.darkMode }));
+  toggleNotifications = () => this.setState(s => ({ notifications: !s.notifications }));
+
+  switchStyle(on) {
+    return `width:44px; height:26px; border-radius:999px; border:none; cursor:pointer; padding:3px; background:${on ? '#22C55E' : '#E5E7EB'}; display:flex; align-items:center; justify-content:${on ? 'flex-end' : 'flex-start'}; transition:all .2s ease;`;
+  }
+  knobStyle() {
+    return `display:block; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.2);`;
+  }
+
+  renderVals() {
+    return {
+      toggleDarkMode: this.toggleDarkMode,
+      toggleNotifications: this.toggleNotifications,
+      darkModeSwitchStyle: this.switchStyle(this.state.darkMode),
+      darkModeKnobStyle: this.knobStyle(),
+      notifSwitchStyle: this.switchStyle(this.state.notifications),
+      notifKnobStyle: this.knobStyle()
+    };
+  }
+}
+
+</script>
+</body>
+</html>
