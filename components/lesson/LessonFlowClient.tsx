@@ -7,8 +7,10 @@ import { FlowHeader } from "@/components/shared/FlowHeader";
 import { QuizOption, type AnswerState } from "@/components/shared/QuizOption";
 import { QuizFeedbackCard } from "@/components/shared/QuizFeedbackCard";
 import { ConfettiBurst } from "@/components/shared/ConfettiBurst";
+import { ConceptVisual } from "@/components/shared/ConceptVisual";
 import { Button } from "@/components/ui/Button";
 import type { OptionKey, PhaseId } from "@/lib/types/curriculum";
+import type { LessonVisual } from "@/lib/data/lessonIcons";
 
 export interface LessonQuizOption {
   key: OptionKey;
@@ -32,6 +34,7 @@ export interface LessonConcept {
 export interface LessonFlowData {
   title: string;
   phaseId: PhaseId;
+  visual: LessonVisual;
   learningOutcomes: string[];
   concepts: LessonConcept[];
   marketInsight: string;
@@ -129,6 +132,7 @@ export function LessonFlowClient({ data }: { data: LessonFlowData }) {
 
       {stage === "outcomes" && (
         <StageShell>
+          <ConceptVisual icon={data.visual.icon} tone={data.visual.tone} size="lg" className="mb-5" />
           <Eyebrow tone="blue">Learning Outcomes</Eyebrow>
           <h1 className="mb-5 text-[28px] font-extrabold leading-[1.2] text-navy">What you&apos;ll learn</h1>
           <div className="mb-5 flex flex-col gap-3">
@@ -147,6 +151,7 @@ export function LessonFlowClient({ data }: { data: LessonFlowData }) {
         <ConceptStage
           index={["concept0", "concept1", "concept2", "concept3"].indexOf(stage) + 1}
           concept={data.concepts[["concept0", "concept1", "concept2", "concept3"].indexOf(stage)]}
+          visual={data.visual}
           onContinue={goNext}
         />
       )}
@@ -383,14 +388,17 @@ function WarningRow({ text }: { text: string }) {
 function ConceptStage({
   index,
   concept,
+  visual,
   onContinue,
 }: {
   index: number;
   concept: LessonConcept;
+  visual: LessonVisual;
   onContinue: () => void;
 }) {
   return (
     <StageShell>
+      <ConceptVisual icon={visual.icon} tone={visual.tone} size="sm" className="mb-4" />
       <Eyebrow tone="blue">Concept {index} of 4</Eyebrow>
       <h1 className="mb-3.5 text-[28px] font-extrabold leading-[1.2] text-navy">{concept.heading}</h1>
       <p className="mb-4 text-[16px] leading-[1.65] text-ink">{concept.explanation}</p>

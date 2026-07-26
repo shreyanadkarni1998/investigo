@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/marketing/Logo";
+import { ConceptVisual } from "@/components/shared/ConceptVisual";
 
 export const metadata = { title: "About — InvestiGo" };
 
@@ -65,6 +66,13 @@ export default function AboutPage() {
           </p>
         </div>
 
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <AboutPillar icon="lightbulb" tone="gold" label="Learn" />
+          <AboutPillar icon="target" tone="blue" label="Quiz Yourself" />
+          <AboutPillar icon="growth" tone="green" label="Build Confidence" />
+          <AboutPillar icon="shield" tone="purple" label="Zero Risk" />
+        </div>
+
         <div className="mt-10 rounded-[24px] bg-navy px-9 py-10">
           <div className="mb-3.5 text-[13px] font-bold uppercase tracking-[.04em] text-[#94A3B8]">Our Mission</div>
           <p className="m-0 text-[22px] font-bold leading-[1.5] text-white">
@@ -82,6 +90,23 @@ export default function AboutPage() {
           </Link>
         </div>
       </div>
+    </div>
+  );
+}
+
+function AboutPillar({
+  icon,
+  tone,
+  label,
+}: {
+  icon: Parameters<typeof ConceptVisual>[0]["icon"];
+  tone: Parameters<typeof ConceptVisual>[0]["tone"];
+  label: string;
+}) {
+  return (
+    <div className="flex flex-col items-center gap-2.5 rounded-2xl border border-border bg-white px-4 py-6 text-center">
+      <ConceptVisual icon={icon} tone={tone} size="sm" />
+      <div className="text-[12.5px] font-bold text-navy">{label}</div>
     </div>
   );
 }

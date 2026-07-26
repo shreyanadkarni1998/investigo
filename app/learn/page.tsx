@@ -1,7 +1,9 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { PHASES, getPhase, getLessonsByPhase } from "@/lib/curriculum";
+import { getLessonVisual } from "@/lib/data/lessonIcons";
 import { Logo } from "@/components/marketing/Logo";
+import { ConceptVisual } from "@/components/shared/ConceptVisual";
 import type { PhaseId } from "@/lib/types/curriculum";
 
 export const metadata = { title: "Start Learning — InvestiGo" };
@@ -77,11 +79,11 @@ export default async function StartLearningPage({
               href={`/learn/${lsn.slug}`}
               className="flex items-center gap-4 rounded-2xl border border-border bg-white px-5 py-[18px] shadow-card transition-shadow hover:shadow-card-md"
             >
-              <div className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-tint-blue text-[15px] font-extrabold text-blue">
-                {i + 1}
-              </div>
+              <ConceptVisual icon={getLessonVisual(lsn.slug).icon} tone={getLessonVisual(lsn.slug).tone} size="sm" />
               <div className="flex-1">
-                <div className="text-[15px] font-bold text-navy">{lsn.title}</div>
+                <div className="text-[15px] font-bold text-navy">
+                  {i + 1}. {lsn.title}
+                </div>
                 <div className="text-[12.5px] text-muted">
                   {lsn.status === "authored" ? "10-part lesson · AI quiz" : "Coming soon"}
                 </div>

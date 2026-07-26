@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getLessonBySlug, getNextLessonSlug } from "@/lib/curriculum";
+import { getLessonVisual } from "@/lib/data/lessonIcons";
 import { ComingSoon } from "@/components/shared/ComingSoon";
 import { LessonFlowClient, type LessonFlowData } from "@/components/lesson/LessonFlowClient";
 
@@ -21,6 +22,7 @@ export default async function LessonFlowPage({
   const data: LessonFlowData = {
     title: lesson.title,
     phaseId: lesson.phaseId,
+    visual: getLessonVisual(lessonSlug),
     learningOutcomes: lesson.content.learningOutcomes,
     concepts: lesson.content.concepts,
     marketInsight: lesson.content.marketInsight,

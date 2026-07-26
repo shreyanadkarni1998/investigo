@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Logo } from "@/components/marketing/Logo";
 import { MarketHeroVisual } from "@/components/marketing/MarketHeroVisual";
+import { ConceptVisual } from "@/components/shared/ConceptVisual";
+import { InvestingIcon, type IconName } from "@/components/icons/InvestingIcons";
+import type { IconTone } from "@/lib/data/lessonIcons";
 
 export const metadata = { title: "InvestiGo — Learn Investing Without Risk" };
 
@@ -100,10 +103,30 @@ export default function LandingPage() {
         </h2>
         <p className="mb-14 text-[17px] text-muted">It&apos;s not a lack of money. It&apos;s a lack of confidence.</p>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <ProblemCard emoji="😰" title="Fear of losing money" body="One wrong move feels catastrophic when it's real cash." />
-          <ProblemCard emoji="🌀" title="Information overload" body="Endless articles and hot takes, no clear starting point." />
-          <ProblemCard emoji="📖" title="Financial jargon" body="P/E ratios and dividend yields shouldn't require a dictionary." />
-          <ProblemCard emoji="🎯" title="No practical experience" body="Books explain investing. They don't let you practice it." />
+          <ProblemCard
+            icon="shield"
+            tone="red"
+            title="Fear of losing money"
+            body="One wrong move feels catastrophic when it's real cash."
+          />
+          <ProblemCard
+            icon="newspaper"
+            tone="purple"
+            title="Information overload"
+            body="Endless articles and hot takes, no clear starting point."
+          />
+          <ProblemCard
+            icon="document"
+            tone="gold"
+            title="Financial jargon"
+            body="P/E ratios and dividend yields shouldn't require a dictionary."
+          />
+          <ProblemCard
+            icon="target"
+            tone="blue"
+            title="No practical experience"
+            body="Books explain investing. They don't let you practice it."
+          />
         </div>
       </div>
 
@@ -117,12 +140,12 @@ export default function LandingPage() {
             <p className="text-[17px] text-[#94A3B8]">Everything you need to go from curious to confident.</p>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <FeatureCard bg="#3B82F6" emoji="🤖" title="AI Teacher" body="Explains any concept, adapts to how you learn." />
-            <FeatureCard bg="#22C55E" emoji="📚" title="30 Free Chapters" body="Beginner, Intermediate, Advanced — 10 chapters each." />
-            <FeatureCard bg="#F4B400" emoji="🧠" title="AI Quiz Every Chapter" body="10 questions per lesson with instant feedback." />
-            <FeatureCard bg="#8B5CF6" emoji="💡" title="Real-World Examples" body="Every concept paired with a concrete example." />
-            <FeatureCard bg="#3B82F6" emoji="📈" title="Market Insight" body="Lessons connect concepts to real market behavior." />
-            <FeatureCard bg="#EF4444" emoji="🚫" title="No Sign-Up Required" body="Click a chapter and start — no account, ever." />
+            <FeatureCard icon="lightbulb" title="AI Teacher" body="Explains any concept, adapts to how you learn." />
+            <FeatureCard icon="basket" title="30 Free Chapters" body="Beginner, Intermediate, Advanced — 10 chapters each." />
+            <FeatureCard icon="target" title="AI Quiz Every Chapter" body="10 questions per lesson with instant feedback." />
+            <FeatureCard icon="magnifier" title="Real-World Examples" body="Every concept paired with a simple, concrete example." />
+            <FeatureCard icon="candlestick" title="Market Insight" body="Lessons connect concepts to real market behavior." />
+            <FeatureCard icon="shield" title="No Sign-Up Required" body="Click a chapter and start — no account, ever." />
           </div>
         </div>
       </div>
@@ -137,9 +160,29 @@ export default function LandingPage() {
         </div>
         <div className="relative flex items-start justify-between">
           <div className="absolute left-[56px] right-[56px] top-7 hidden h-[3px] bg-border sm:block" />
-          <JourneyStep bg="#22C55E" shadow="rgba(34,197,94,0.3)" label="1" title="Beginner" />
-          <JourneyStep bg="#3B82F6" shadow="rgba(59,130,246,0.3)" label="2" title="Intermediate" />
-          <JourneyStep bg="#8B5CF6" shadow="rgba(139,92,246,0.3)" label="3" title="Advanced" />
+          <JourneyStep bg="#22C55E" shadow="rgba(34,197,94,0.3)" label="🌱" title="Beginner" />
+          <JourneyStep bg="#3B82F6" shadow="rgba(59,130,246,0.3)" label="📈" title="Intermediate" />
+          <JourneyStep bg="#8B5CF6" shadow="rgba(139,92,246,0.3)" label="🚀" title="Advanced" />
+        </div>
+      </div>
+
+      {/* VISUAL CONCEPT GALLERY */}
+      <div className="bg-bg px-6 py-[100px] sm:px-8">
+        <div className="mx-auto max-w-[1100px] text-center">
+          <h2 className="mb-4 text-[28px] font-extrabold tracking-[-0.01em] text-navy sm:text-[34px]">
+            Every concept, explained visually
+          </h2>
+          <p className="mb-12 text-[17px] text-muted">
+            No dense paragraphs. Each idea gets a simple diagram and a plain-English explanation.
+          </p>
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
+            <GalleryIcon icon="growth" tone="green" label="Growth" />
+            <GalleryIcon icon="pie" tone="purple" label="Diversification" />
+            <GalleryIcon icon="scale" tone="red" label="Risk & Return" />
+            <GalleryIcon icon="coins" tone="gold" label="Compounding" />
+            <GalleryIcon icon="basket" tone="blue" label="ETFs & Funds" />
+            <GalleryIcon icon="candlestick" tone="green" label="Reading Charts" />
+          </div>
         </div>
       </div>
 
@@ -291,27 +334,43 @@ function TrustItem({ emoji, label }: { emoji: string; label: string }) {
   );
 }
 
-function ProblemCard({ emoji, title, body }: { emoji: string; title: string; body: string }) {
+function ProblemCard({
+  icon,
+  tone,
+  title,
+  body,
+}: {
+  icon: IconName;
+  tone: IconTone;
+  title: string;
+  body: string;
+}) {
   return (
     <div className="rounded-[20px] border border-border bg-white p-6 px-5 text-left">
-      <div className="mb-3.5 text-[26px]">{emoji}</div>
+      <ConceptVisual icon={icon} tone={tone} size="sm" className="mb-3.5" />
       <div className="mb-1.5 text-[15px] font-bold text-navy">{title}</div>
       <div className="text-[13px] leading-[1.5] text-muted">{body}</div>
     </div>
   );
 }
 
-function FeatureCard({ bg, emoji, title, body }: { bg: string; emoji: string; title: string; body: string }) {
+function FeatureCard({ icon, title, body }: { icon: IconName; title: string; body: string }) {
   return (
     <div className="rounded-[20px] bg-navy-700 p-7 px-[22px]">
-      <div
-        className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl text-[20px]"
-        style={{ background: bg }}
-      >
-        {emoji}
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white">
+        <InvestingIcon name={icon} className="h-6 w-6" />
       </div>
       <div className="mb-2 text-[16px] font-bold text-white">{title}</div>
       <div className="text-[13px] leading-[1.5] text-[#94A3B8]">{body}</div>
+    </div>
+  );
+}
+
+function GalleryIcon({ icon, tone, label }: { icon: IconName; tone: IconTone; label: string }) {
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <ConceptVisual icon={icon} tone={tone} size="md" />
+      <div className="text-[13px] font-bold text-navy">{label}</div>
     </div>
   );
 }

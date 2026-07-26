@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code internal state
+/.claude/
+
+# raw logo source (unlicensed stock template) — only public/logo.png is used
+/logo.jpg
