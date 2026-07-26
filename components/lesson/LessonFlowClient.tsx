@@ -7,7 +7,7 @@ import { FlowHeader } from "@/components/shared/FlowHeader";
 import { QuizOption, type AnswerState } from "@/components/shared/QuizOption";
 import { QuizFeedbackCard } from "@/components/shared/QuizFeedbackCard";
 import { ConfettiBurst } from "@/components/shared/ConfettiBurst";
-import { ConceptVisual } from "@/components/shared/ConceptVisual";
+import { LessonBanner } from "@/components/shared/LessonBanner";
 import { Button } from "@/components/ui/Button";
 import type { OptionKey, PhaseId } from "@/lib/types/curriculum";
 import type { LessonVisual } from "@/lib/data/lessonIcons";
@@ -131,8 +131,7 @@ export function LessonFlowClient({ data }: { data: LessonFlowData }) {
       />
 
       {stage === "outcomes" && (
-        <StageShell>
-          <ConceptVisual icon={data.visual.icon} tone={data.visual.tone} size="lg" className="mb-5" />
+        <StageShell banner={<LessonBanner icon={data.visual.icon} tone={data.visual.tone} height={190} />}>
           <Eyebrow tone="blue">Learning Outcomes</Eyebrow>
           <h1 className="mb-5 text-[28px] font-extrabold leading-[1.2] text-navy">What you&apos;ll learn</h1>
           <div className="mb-5 flex flex-col gap-3">
@@ -157,7 +156,7 @@ export function LessonFlowClient({ data }: { data: LessonFlowData }) {
       )}
 
       {stage === "insight" && (
-        <StageShell>
+        <StageShell banner={<LessonBanner icon="newspaper" tone="gold" />}>
           <Eyebrow tone="gold">Live Market Insight</Eyebrow>
           <h1 className="mb-5 text-[28px] font-extrabold leading-[1.2] text-navy">What&apos;s happening right now</h1>
           <div className="mb-5 rounded-2xl bg-navy p-6">
@@ -171,7 +170,7 @@ export function LessonFlowClient({ data }: { data: LessonFlowData }) {
       )}
 
       {stage === "takeaways" && (
-        <StageShell>
+        <StageShell banner={<LessonBanner icon="shield" tone="green" />}>
           <Eyebrow tone="green">Key Takeaways</Eyebrow>
           <h1 className="mb-5 text-[28px] font-extrabold leading-[1.2] text-navy">Before you move on</h1>
           <div className="mb-5 flex flex-col gap-3">
@@ -187,7 +186,7 @@ export function LessonFlowClient({ data }: { data: LessonFlowData }) {
       )}
 
       {stage === "mistakes" && (
-        <StageShell>
+        <StageShell banner={<LessonBanner icon="target" tone="red" />}>
           <Eyebrow tone="red">Common Mistakes</Eyebrow>
           <h1 className="mb-5 text-[28px] font-extrabold leading-[1.2] text-navy">Watch out for these</h1>
           <div className="mb-5 flex flex-col gap-3">
@@ -234,7 +233,7 @@ export function LessonFlowClient({ data }: { data: LessonFlowData }) {
       )}
 
       {stage === "challenge" && (
-        <StageShell>
+        <StageShell banner={<LessonBanner icon="contract" tone="purple" />}>
           <Eyebrow tone="purple">Portfolio Challenge</Eyebrow>
           <h1 className="mb-4 text-[28px] font-extrabold leading-[1.2] text-navy">Put it into practice</h1>
           <p className="mb-5 text-[16px] leading-[1.6] text-ink">{data.portfolioChallenge}</p>
@@ -320,20 +319,19 @@ function StageShell({
   children,
   center = false,
   className,
+  banner,
 }: {
   children: React.ReactNode;
   center?: boolean;
   className?: string;
+  banner?: React.ReactNode;
 }) {
   return (
-    <div
-      className={clsx(
-        "flex flex-1 flex-col px-9 pb-7 pt-9",
-        center && "items-center text-center",
-        className,
-      )}
-    >
-      {children}
+    <div className={clsx("flex flex-1 flex-col", className)}>
+      {banner}
+      <div className={clsx("flex flex-1 flex-col px-9 pb-7 pt-9", center && "items-center text-center")}>
+        {children}
+      </div>
     </div>
   );
 }
@@ -397,8 +395,7 @@ function ConceptStage({
   onContinue: () => void;
 }) {
   return (
-    <StageShell>
-      <ConceptVisual icon={visual.icon} tone={visual.tone} size="sm" className="mb-4" />
+    <StageShell banner={<LessonBanner icon={visual.icon} tone={visual.tone} height={170} />}>
       <Eyebrow tone="blue">Concept {index} of 4</Eyebrow>
       <h1 className="mb-3.5 text-[28px] font-extrabold leading-[1.2] text-navy">{concept.heading}</h1>
       <p className="mb-4 text-[16px] leading-[1.65] text-ink">{concept.explanation}</p>
