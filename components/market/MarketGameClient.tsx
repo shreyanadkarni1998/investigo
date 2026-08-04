@@ -60,11 +60,70 @@ function MiniSparkline({ points, up }: { points: number[]; up: boolean }) {
   );
 }
 
+// Simulates what happens one day after a trade, using the ticker's own
+// changePct as the next move — same real, well-known tickers, so a diversified
+// ETF (VOO/QQQ) and a volatile single stock (TSLA/COIN/etc.) teach different lessons.
+type Outcome = {
+  symbol: string;
+  amount: number;
+  nextPrice: number;
+  verdict: string;
+  why: string;
+} | null;
+
+function evaluateTrade(ticker: Ticker, action: "buy" | "sell", shares: number) {
+  const nextPrice = ticker.price * (1 + ticker.changePct / 100);
+  const amount = shares * (nextPrice - ticker.price);
+  const wentUp = ticker.changePct >= 0;
+  const isDiversified = ticker.symbol === "VOO" || ticker.symbol === "QQQ";
+  const isVolatile = Math.abs(ticker.changePct) >= 2;
+
+  if (action === "buy") {
+    return wentUp
+      ? {
+          nextPrice,
+          amount,
+          verdict: "✅ Good decision — a profit",
+          why: isDiversified
+            ? `${ticker.symbol} moved up ${ticker.changePct}% the next day. Because it's spread across hundreds of companies, a diversified fund like this is a reasonable buy on most days.`
+            : isVolatile
+              ? `${ticker.symbol} moved up ${ticker.changePct}% the next day — but stocks like this swing hard in both directions. This time it worked in your favor.`
+              : `${ticker.symbol} moved up ${ticker.changePct}% the next day, adding to what you bought.`,
+        }
+      : {
+          nextPrice,
+          amount,
+          verdict: "⚠️ A rough start",
+          why: isDiversified
+            ? `${ticker.symbol} dipped ${ticker.changePct}% the next day. A single down day rarely changes the long-term case for a diversified fund — the question is whether you can hold through it.`
+            : `${ticker.symbol} dipped ${ticker.changePct}% the next day. Individual stocks move more than diversified funds, so short-term dips are more common here.`,
+        };
+  }
+
+  // sell
+  return wentUp
+    ? {
+        nextPrice,
+        amount,
+        verdict: "❌ Missed opportunity",
+        why: isDiversified
+          ? `${ticker.symbol} rose ${ticker.changePct}% right after you sold. Selling a diversified, long-term holding on a single day's move usually costs more upside than it saves in "safety."`
+          : `${ticker.symbol} rose ${ticker.changePct}% right after you sold — you exited before the gain.`,
+      }
+    : {
+        nextPrice,
+        amount,
+        verdict: "✅ Good decision — avoided a decline",
+        why: `${ticker.symbol} fell ${ticker.changePct}% the next day, so selling protected you from that drop. Just remember: reacting to one day's move isn't usually a repeatable strategy.`,
+      };
+}
+
 export function MarketGameClient() {
   const [activeLevel, setActiveLevel] = useState<Level>("beginner");
   const [openSymbol, setOpenSymbol] = useState<string | null>(null);
   const [sharesInput, setSharesInput] = useState("1");
   const [feedback, setFeedback] = useState<{ symbol: string; message: string; isError: boolean } | null>(null);
+  const [outcome, setOutcome] = useState<Outcome>(null);
   const { portfolio, buy, sell, reset } = useInvestGame();
 
   const tickers = getTickersByLevel(activeLevel);
@@ -81,30 +140,31 @@ export function MarketGameClient() {
     setOpenSymbol(openSymbol === symbol ? null : symbol);
     setSharesInput("1");
     setFeedback(null);
+    setOutcome(null);
   }
 
   function handleBuy(ticker: Ticker) {
     const shares = Number(sharesInput);
     const result = buy(ticker.symbol, shares, ticker.price);
-    setFeedback({
-      symbol: ticker.symbol,
-      isError: !result.ok,
-      message: result.ok
-        ? `Bought ${shares} share${shares === 1 ? "" : "s"} of ${ticker.symbol}.`
-        : (result.error ?? "Something went wrong."),
-    });
+    if (!result.ok) {
+      setFeedback({ symbol: ticker.symbol, isError: true, message: result.error ?? "Something went wrong." });
+      setOutcome(null);
+      return;
+    }
+    setFeedback(null);
+    setOutcome({ symbol: ticker.symbol, ...evaluateTrade(ticker, "buy", shares) });
   }
 
   function handleSell(ticker: Ticker) {
     const shares = Number(sharesInput);
     const result = sell(ticker.symbol, shares, ticker.price);
-    setFeedback({
-      symbol: ticker.symbol,
-      isError: !result.ok,
-      message: result.ok
-        ? `Sold ${shares} share${shares === 1 ? "" : "s"} of ${ticker.symbol}.`
-        : (result.error ?? "Something went wrong."),
-    });
+    if (!result.ok) {
+      setFeedback({ symbol: ticker.symbol, isError: true, message: result.error ?? "Something went wrong." });
+      setOutcome(null);
+      return;
+    }
+    setFeedback(null);
+    setOutcome({ symbol: ticker.symbol, ...evaluateTrade(ticker, "sell", shares) });
   }
 
   return (
@@ -132,7 +192,7 @@ export function MarketGameClient() {
 
         <div className="mb-9 flex flex-wrap gap-3">
           <InfoBadge icon="🏦" label="Real brands, practice cash" />
-          <InfoBadge icon="🎮" label="Buy & sell like a game" />
+          <InfoBadge icon="🎮" label="Buy &amp; sell like a game" />
           <InfoBadge icon="📊" label="Dummy prices, updated for the demo" />
         </div>
 
@@ -297,14 +357,7 @@ export function MarketGameClient() {
                     </div>
 
                     {feedback && feedback.symbol === ticker.symbol && (
-                      <p
-                        className={clsx(
-                          "mt-3 text-[13px] font-medium",
-                          feedback.isError ? "text-error" : "text-green-dark",
-                        )}
-                      >
-                        {feedback.message}
-                      </p>
+                      <p className="mt-3 text-[13px] font-medium text-error">{feedback.message}</p>
                     )}
 
                     <div className="mt-4 flex gap-3">
@@ -320,6 +373,32 @@ export function MarketGameClient() {
                         Sell
                       </Button>
                     </div>
+
+                    {outcome && outcome.symbol === ticker.symbol && (
+                      <div
+                        className={clsx(
+                          "mt-4 rounded-2xl border p-4",
+                          outcome.amount >= 0 ? "border-green/30 bg-tint-green" : "border-error/30 bg-tint-red",
+                        )}
+                      >
+                        <div
+                          className={clsx(
+                            "mb-1.5 text-[13px] font-extrabold",
+                            outcome.amount >= 0 ? "text-green-dark" : "text-error",
+                          )}
+                        >
+                          {outcome.verdict}
+                        </div>
+                        <p className="text-[13px] leading-[1.5] text-ink">
+                          One day later, {outcome.symbol} moved to {formatUSD(outcome.nextPrice)} — that trade is
+                          worth {formatUSD(Math.abs(outcome.amount))} {outcome.amount >= 0 ? "more" : "less"} than
+                          the day you made it.
+                        </p>
+                        <p className="mt-2 rounded-xl bg-white/60 px-3 py-2 text-[12.5px] leading-[1.5] text-purple">
+                          🤖 {outcome.why}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
