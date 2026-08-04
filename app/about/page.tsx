@@ -37,7 +37,7 @@ export default function AboutPage() {
           <p>
             <strong className="text-navy">InvestiGo</strong> is a modern investment learning platform designed for
             people who want to start investing but don&apos;t know where to begin. We understand that the biggest
-            barrier isn&apos;t a lack of interest — it&apos;s the fear of losing money, making the wrong decisions,
+            barrier isn&apos;t a lack of interest, it&apos;s the fear of losing money, making the wrong decisions,
             or feeling overwhelmed by financial jargon.
           </p>
 
@@ -48,14 +48,14 @@ export default function AboutPage() {
           <p>
             Our platform combines bite-sized lessons, real-world examples, and AI-powered quizzes to help you build
             confidence one step at a time. There&apos;s{" "}
-            <strong className="text-navy">no account and no sign-up</strong> — pick a level, open a chapter, and
+            <strong className="text-navy">no account and no sign-up</strong>, so, pick a level, open a chapter, and
             start learning immediately.
           </p>
 
           <p>
             At InvestiGo, mistakes are part of the learning process. If you answer a quiz question incorrectly,
             our AI explains why and helps you understand the concept before moving on. By learning through
-            practice — not expensive mistakes — you&apos;ll develop the knowledge and confidence needed to make
+            practice & not expensive mistakes, you&apos;ll develop the knowledge and confidence needed to make
             informed financial decisions.
           </p>
 
