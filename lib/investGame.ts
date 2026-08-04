@@ -3,7 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "investigo-game-v1";
-export const STARTING_CASH = 10000;
+export const STARTING_CASH = 1000;
 
 export interface Holding {
   shares: number;
