@@ -11,7 +11,7 @@ export function MarketHeroVisual() {
       <div className="absolute left-1/2 top-0 h-[460px] w-[340px] -translate-x-1/2 rounded-[28px] bg-navy p-5 shadow-[0_30px_60px_rgba(10,37,64,0.25)]">
         <div className="mb-1 text-[11px] font-bold uppercase tracking-[.04em] text-[#94A3B8]">Markets · Practice</div>
         <div className="mb-4 flex items-end justify-between">
-          <div className="text-[26px] font-extrabold text-white">$10,482.30</div>
+          <div className="text-[26px] font-extrabold text-white">$1,048.23</div>
           <div className="text-[13px] font-bold text-green-alt">▲ +4.8%</div>
         </div>
 
