@@ -299,8 +299,14 @@ export default function LandingPage() {
                 <Link href="/about" className="text-[13px] text-[#94A3B8] hover:text-white">
                   About
                 </Link>
-                <span className="text-[13px] text-[#94A3B8]">Careers</span>
-                <span className="text-[13px] text-[#94A3B8]">Blog</span>
+                <a
+                  href="https://medium.com/@shreya.nadkarni1998/the-product-journey-behind-building-investigo-f2e03d5049b6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[13px] text-[#94A3B8] hover:text-white"
+                >
+                  Blog
+                </a>
               </div>
             </div>
           </div>
