@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "InvestiGo — Learn Investing Without Risk",
+  title: "InvestiGo: Learn Investing Without Risk",
   description:
     "30 free chapters on investing, from beginner to advanced, with AI-explained concepts and a quiz after every lesson. No account needed.",
 };

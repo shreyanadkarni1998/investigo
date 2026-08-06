@@ -5,7 +5,7 @@ import { ConceptVisual } from "@/components/shared/ConceptVisual";
 import { InvestingIcon, type IconName } from "@/components/icons/InvestingIcons";
 import type { IconTone } from "@/lib/data/lessonIcons";
 
-export const metadata = { title: "InvestiGo — Learn Investing Without Risk" };
+export const metadata = { title: "InvestiGo: Learn Investing Without Risk" };
 
 export default function LandingPage() {
   return (
@@ -58,8 +58,8 @@ export default function LandingPage() {
             Without Risk.
           </h1>
           <p className="mb-[34px] max-w-[460px] text-[19px] leading-[1.6] text-muted">
-            30 free chapters from beginner to advanced, real-world examples, and an AI quiz after every lesson. No
-            account, no sign-up — just start learning.
+            30 free chapters from beginner to advanced, real-world examples, and an AI quiz after every lesson.
+            There is no account and no sign-up, so you can just start learning.
           </p>
           <div className="flex flex-wrap gap-3.5">
             <Link
@@ -141,11 +141,11 @@ export default function LandingPage() {
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <FeatureCard icon="lightbulb" title="AI Teacher" body="Explains any concept, adapts to how you learn." />
-            <FeatureCard icon="basket" title="30 Free Chapters" body="Beginner, Intermediate, Advanced — 10 chapters each." />
+            <FeatureCard icon="basket" title="30 Free Chapters" body="Beginner, Intermediate, and Advanced, with 10 chapters each." />
             <FeatureCard icon="target" title="AI Quiz Every Chapter" body="10 questions per lesson with instant feedback." />
             <FeatureCard icon="magnifier" title="Real-World Examples" body="Every concept paired with a simple, concrete example." />
             <FeatureCard icon="candlestick" title="Market Insight" body="Lessons connect concepts to real market behavior." />
-            <FeatureCard icon="shield" title="No Sign-Up Required" body="Click a chapter and start — no account, ever." />
+            <FeatureCard icon="shield" title="No Sign-Up Required" body="Click a chapter and start. No account, ever." />
           </div>
         </div>
       </div>
@@ -194,7 +194,7 @@ export default function LandingPage() {
           </h2>
           <div className="grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
             <Testimonial
-              quote="I finally understand what an ETF actually is — and I practiced buying one without risking a cent."
+              quote="I finally understand what an ETF actually is, and I practiced buying one without risking a cent."
               name="Maya R."
               meta="First-time investor"
             />
@@ -204,7 +204,7 @@ export default function LandingPage() {
               meta="28, engineer"
             />
             <Testimonial
-              quote="I was terrified of the stock market. Now I have a real strategy — and it didn't cost me anything to learn it."
+              quote="I was terrified of the stock market. Now I have a real strategy, and it didn't cost me anything to learn it."
               name="Priya S."
               meta="Grad student"
             />
@@ -245,11 +245,11 @@ export default function LandingPage() {
             />
             <FaqItem
               q="Do I need to sign up or create an account?"
-              a="No. There are no accounts on InvestiGo — click Start Learning, pick a level, and jump straight into any chapter."
+              a="No. There are no accounts on InvestiGo. Click Start Learning, pick a level, and jump straight into any chapter."
             />
             <FaqItem
               q="How long does each chapter take?"
-              a="About 10–15 minutes: four concepts with real-world examples, a market insight, key takeaways, common mistakes, and a 10-question AI quiz."
+              a="About 10 to 15 minutes: four concepts with real-world examples, a market insight, key takeaways, common mistakes, and a 10-question AI quiz."
             />
           </div>
         </div>

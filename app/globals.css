@@ -3,7 +3,7 @@
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  /* InvestiGo design tokens — see design_handoff_investigo_platform/README.md */
+  /* InvestiGo design tokens, see design_handoff_investigo_platform/README.md */
   --color-navy: #0a2540;
   --color-navy-light: #123a5e;
   --color-green: #22c55e;

@@ -30,7 +30,7 @@ function readStoredPortfolio(): Portfolio {
   }
 }
 
-// Module-level cache backing useSyncExternalStore — the store React reads
+// Module-level cache backing useSyncExternalStore. The store React reads
 // (getSnapshot) and the store the browser persists to (localStorage) must be
 // the same reference so React sees a change only when the data actually
 // changed, not on every render.

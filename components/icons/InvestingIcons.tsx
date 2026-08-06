@@ -3,7 +3,7 @@ import type { SVGProps } from "react";
 // A small library of simple line-art illustrations used to give lesson
 // concepts and marketing sections a visual anchor instead of pure text.
 // All icons share a 0 0 64 64 viewBox and stroke-based style so they read
-// consistently at any size — color comes from the wrapping element via
+// consistently at any size. Color comes from the wrapping element via
 // `currentColor`.
 
 export type IconName =

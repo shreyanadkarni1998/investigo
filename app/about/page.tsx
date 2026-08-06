@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/marketing/Logo";
 import { ConceptVisual } from "@/components/shared/ConceptVisual";
 
-export const metadata = { title: "About — InvestiGo" };
+export const metadata = { title: "About: InvestiGo" };
 
 export default function AboutPage() {
   return (
@@ -47,16 +47,16 @@ export default function AboutPage() {
 
           <p>
             Our platform combines bite-sized lessons, real-world examples, and AI-powered quizzes to help you build
-            confidence one step at a time. There&apos;s{" "}
-            <strong className="text-navy">no account and no sign-up</strong>, so, pick a level, open a chapter, and
-            start learning immediately.
+            confidence one step at a time. There is{" "}
+            <strong className="text-navy">no account and no sign-up</strong>. Just pick a level, open a chapter,
+            and start learning immediately.
           </p>
 
           <p>
             At InvestiGo, mistakes are part of the learning process. If you answer a quiz question incorrectly,
             our AI explains why and helps you understand the concept before moving on. By learning through
-            practice & not expensive mistakes, you&apos;ll develop the knowledge and confidence needed to make
-            informed financial decisions.
+            practice instead of expensive mistakes, you&apos;ll develop the knowledge and confidence needed to
+            make informed financial decisions.
           </p>
 
           <p>
@@ -76,8 +76,8 @@ export default function AboutPage() {
         <div className="mt-10 rounded-[24px] bg-navy px-9 py-10">
           <div className="mb-3.5 text-[13px] font-bold uppercase tracking-[.04em] text-[#94A3B8]">Our Mission</div>
           <p className="m-0 text-[22px] font-bold leading-[1.5] text-white">
-            Empower every beginner to become a confident investor through education, practice, and technology — so
-            when it&apos;s time to invest real money, you&apos;re investing with knowledge, not fear.
+            Empower every beginner to become a confident investor through education, practice, and technology, so
+            that when it&apos;s time to invest real money, you&apos;re investing with knowledge, not fear.
           </p>
         </div>
 

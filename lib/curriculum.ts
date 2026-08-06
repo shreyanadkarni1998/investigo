@@ -3,11 +3,11 @@ import type { Lesson, PhaseId } from "@/lib/types/curriculum";
 
 const LESSONS = lessonsData as Lesson[];
 
-// Only the 3 levels shown on /learn — Certification lessons stay in the data
+// Only the 3 levels shown on /learn. Certification lessons stay in the data
 // as locked stubs so getNextLessonSlug() below still resolves cleanly at the
 // end of Advanced, but there's no public tab for them.
 export const PHASES: { id: PhaseId; title: string; subtitle: string }[] = [
-  { id: "beginner", title: "Beginner", subtitle: "Start here — no experience needed." },
+  { id: "beginner", title: "Beginner", subtitle: "Start here. No experience needed." },
   { id: "intermediate", title: "Intermediate", subtitle: "Go deeper into how markets actually work." },
   { id: "advanced", title: "Advanced", subtitle: "Build a real long-term investing strategy." },
 ];

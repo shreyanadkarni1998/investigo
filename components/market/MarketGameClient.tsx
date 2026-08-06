@@ -61,7 +61,7 @@ function MiniSparkline({ points, up }: { points: number[]; up: boolean }) {
 }
 
 // Simulates what happens one day after a trade, using the ticker's own
-// changePct as the next move — same real, well-known tickers, so a diversified
+// changePct as the next move. Same real, well-known tickers, so a diversified
 // ETF (VOO/QQQ) and a volatile single stock (TSLA/COIN/etc.) teach different lessons.
 type Outcome = {
   symbol: string;
@@ -83,11 +83,11 @@ function evaluateTrade(ticker: Ticker, action: "buy" | "sell", shares: number) {
       ? {
           nextPrice,
           amount,
-          verdict: "✅ Good decision — a profit",
+          verdict: "✅ Good decision: a profit",
           why: isDiversified
             ? `${ticker.symbol} moved up ${ticker.changePct}% the next day. Because it's spread across hundreds of companies, a diversified fund like this is a reasonable buy on most days.`
             : isVolatile
-              ? `${ticker.symbol} moved up ${ticker.changePct}% the next day — but stocks like this swing hard in both directions. This time it worked in your favor.`
+              ? `${ticker.symbol} moved up ${ticker.changePct}% the next day, but stocks like this swing hard in both directions. This time it worked in your favor.`
               : `${ticker.symbol} moved up ${ticker.changePct}% the next day, adding to what you bought.`,
         }
       : {
@@ -95,7 +95,7 @@ function evaluateTrade(ticker: Ticker, action: "buy" | "sell", shares: number) {
           amount,
           verdict: "⚠️ A rough start",
           why: isDiversified
-            ? `${ticker.symbol} dipped ${ticker.changePct}% the next day. A single down day rarely changes the long-term case for a diversified fund — the question is whether you can hold through it.`
+            ? `${ticker.symbol} dipped ${ticker.changePct}% the next day. A single down day rarely changes the long-term case for a diversified fund. The question is whether you can hold through it.`
             : `${ticker.symbol} dipped ${ticker.changePct}% the next day. Individual stocks move more than diversified funds, so short-term dips are more common here.`,
         };
   }
@@ -108,12 +108,12 @@ function evaluateTrade(ticker: Ticker, action: "buy" | "sell", shares: number) {
         verdict: "❌ Missed opportunity",
         why: isDiversified
           ? `${ticker.symbol} rose ${ticker.changePct}% right after you sold. Selling a diversified, long-term holding on a single day's move usually costs more upside than it saves in "safety."`
-          : `${ticker.symbol} rose ${ticker.changePct}% right after you sold — you exited before the gain.`,
+          : `${ticker.symbol} rose ${ticker.changePct}% right after you sold. You exited before the gain.`,
       }
     : {
         nextPrice,
         amount,
-        verdict: "✅ Good decision — avoided a decline",
+        verdict: "✅ Good decision: avoided a decline",
         why: `${ticker.symbol} fell ${ticker.changePct}% the next day, so selling protected you from that drop. Just remember: reacting to one day's move isn't usually a repeatable strategy.`,
       };
 }
@@ -184,7 +184,7 @@ export function MarketGameClient() {
       <div className="mx-auto max-w-[900px] px-6 py-14 sm:px-8">
         <h1 className="mb-2.5 text-[32px] font-extrabold tracking-[-0.01em] text-navy sm:text-[38px]">Market</h1>
         <p className="mb-6 text-[16px] leading-[1.6] text-muted">
-          Practice investing with {formatUSD(STARTING_CASH)} in game money — real brands, zero risk.
+          Practice investing with {formatUSD(STARTING_CASH)} in game money: real brands, zero risk.
           <br className="hidden sm:block" />
           No account, no real money, no strings attached. Just pick a stock, buy, sell, and see how you&apos;d
           really do.
@@ -390,7 +390,7 @@ export function MarketGameClient() {
                           {outcome.verdict}
                         </div>
                         <p className="text-[13px] leading-[1.5] text-ink">
-                          One day later, {outcome.symbol} moved to {formatUSD(outcome.nextPrice)} — that trade is
+                          One day later, {outcome.symbol} moved to {formatUSD(outcome.nextPrice)}. That trade is
                           worth {formatUSD(Math.abs(outcome.amount))} {outcome.amount >= 0 ? "more" : "less"} than
                           the day you made it.
                         </p>
@@ -407,7 +407,7 @@ export function MarketGameClient() {
         </div>
 
         <p className="mt-9 text-center text-[12.5px] leading-[1.6] text-muted2">
-          Practice game only — dummy prices, not real-time data, not investment advice. No real money is ever
+          Practice game only. Dummy prices, not real-time data, not investment advice. No real money is ever
           involved.
         </p>
       </div>

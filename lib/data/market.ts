@@ -1,6 +1,6 @@
 import type { PhaseId } from "@/lib/types/curriculum";
 
-// Dummy/practice market data — a fixed illustrative snapshot, not a live feed.
+// Dummy/practice market data: a fixed illustrative snapshot, not a live feed.
 // Real, well-known tickers are used so the practice game feels tangible, but
 // prices and % moves here are hand-set sample values, not real-time quotes.
 export type TickerColor = "blue" | "green" | "gold" | "purple" | "red";
@@ -33,7 +33,7 @@ export const TICKERS: Ticker[] = [
     level: "beginner",
     price: 486.9,
     changePct: 0.5,
-    blurb: "Tracks the Nasdaq-100 — mostly large tech companies.",
+    blurb: "Tracks the Nasdaq-100, mostly large tech companies.",
     sparkline: [455, 462, 458, 468, 465, 474, 470, 480, 478, 487],
     color: "purple",
   },
@@ -63,7 +63,7 @@ export const TICKERS: Ticker[] = [
     level: "intermediate",
     price: 248.5,
     changePct: -0.6,
-    blurb: "Electric vehicles and energy storage — known for big swings.",
+    blurb: "Electric vehicles and energy storage, known for big swings.",
     sparkline: [268, 262, 266, 258, 260, 252, 255, 249, 251, 248],
     color: "red",
   },
@@ -113,7 +113,7 @@ export const TICKERS: Ticker[] = [
     level: "advanced",
     price: 214.6,
     changePct: 4.2,
-    blurb: "A crypto exchange — price often tracks bitcoin sentiment.",
+    blurb: "A crypto exchange, price often tracks bitcoin sentiment.",
     sparkline: [178, 184, 180, 190, 186, 196, 192, 202, 206, 215],
     color: "blue",
   },

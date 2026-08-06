@@ -9,7 +9,7 @@ interface ConfettiPiece {
 }
 
 // Deterministic pseudo-random spread computed once at module load (not
-// during render, so it never trips the react-hooks/purity rule — Math.random
+// during render, so it never trips the react-hooks/purity rule: Math.random
 // during render/useMemo/effects is flagged under React 19's stricter rules).
 // Same layout every mount, which is fine for a decorative confetti burst.
 function buildPieces(count: number): ConfettiPiece[] {

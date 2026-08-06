@@ -240,7 +240,7 @@ export function LessonFlowClient({ data }: { data: LessonFlowData }) {
           <div className="mb-5 flex items-start gap-3 rounded-2xl bg-bg px-5 py-[18px]">
             <span className="text-[18px]">💡</span>
             <p className="m-0 text-[14.5px] leading-[1.55] text-muted">
-              Try this out on your own — grab a notebook or a free stock-tracking app and think through how you&apos;d
+              Try this out on your own. Grab a notebook or a free stock-tracking app and think through how you&apos;d
               apply it with real (or paper) money.
             </p>
           </div>

@@ -6,7 +6,7 @@ import { Logo } from "@/components/marketing/Logo";
 import { ConceptVisual } from "@/components/shared/ConceptVisual";
 import type { PhaseId } from "@/lib/types/curriculum";
 
-export const metadata = { title: "Start Learning — InvestiGo" };
+export const metadata = { title: "Start Learning: InvestiGo" };
 
 const LEVEL_EMOJI: Record<PhaseId, string> = {
   beginner: "🌱",
